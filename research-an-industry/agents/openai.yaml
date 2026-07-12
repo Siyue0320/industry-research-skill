@@ -1,4 +1,4 @@
 interface:
   display_name: "通用行业研究"
-  short_description: "以生命周期为主线，完成行业边界、商业模式、规模、格局与景气度研究"
+  short_description: "帮助投资者、创业者、研究员和转行者完成证据驱动的行业决策研究"
   default_prompt: "使用 $research-an-industry 系统研究一个陌生行业，并输出有证据支持的决策结论。"
