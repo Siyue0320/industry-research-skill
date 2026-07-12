@@ -2,9 +2,20 @@
 
 > 把陌生行业的资料收集，变成有证据、可验证、能指导行动的决策结论。
 
-`research-an-industry` 是一个面向 AI Agent 的通用行业研究 Skill。你只需给出想研究的行业和需要做出的决定，它会先界定行业边界、提出待验证假设、判断生命周期，再按阶段重点分析商业模式、市场规模、产业链、竞争格局、护城河、估值、外部因素和景气度。
+`research-an-industry` 是一个面向 Codex、Claude Code 和 Agent Skills 兼容客户端的通用行业研究 Skill。你只需给出想研究的行业和需要做出的决定，它会先界定行业边界、提出待验证假设、判断生命周期，再按阶段重点分析商业模式、市场规模、产业链、竞争格局、护城河、估值、外部因素和景气度。
 
 它不是一份固定的“行业报告模板”，也不是让 AI 罗列百科知识。它的目标是帮助投资者、创业者、研究人员、战略与咨询从业者、求职转行者回答一个更实际的问题：**研究完这个行业之后，我应该如何判断和行动？**
+
+## 兼容平台
+
+| 平台 | 安装形态 | 显式调用 | 状态 |
+| --- | --- | --- | --- |
+| Codex | 全局 `~/.codex/skills/` 或项目 `.codex/skills/` | `$research-an-industry` | 主要支持 |
+| Claude Code | 全局 `~/.claude/skills/` 或项目 `.claude/skills/` | `/research-an-industry`，也可自然语言触发 | 主要支持 |
+| Claude.ai / Claude API | 上传 `dist/research-an-industry.skill` | 按客户端界面或 API 调用 | 标准包支持 |
+| 其他 Agent Skills 客户端 | 导入 `research-an-industry/` 或 `.skill` 包 | 由客户端决定 | 基础规范兼容，需自行验证 |
+
+核心目录遵循 [Agent Skills](https://agentskills.io) 的基础结构，只依赖 `SKILL.md` 的 `name`、`description` 和相对路径 references，不绑定特定搜索工具、浏览器、数据库或其他 Skill。`agents/openai.yaml` 只为 Codex/OpenAI 提供可选 UI 元数据，其他客户端可以忽略。
 
 ## 为什么需要这个 Skill
 
@@ -124,6 +135,8 @@ flowchart LR
 
 只说“研究光模块行业”也可以，但 Agent 应先追问会改变研究方向的信息。描述得越具体，最终结论越有用。
 
+Codex 使用 `$research-an-industry`，Claude Code 使用 `/research-an-industry`；不显式调用时，两者都可以根据描述自动触发。
+
 ### 研究深度
 
 以下为默认中文正文预算，不含来源和附录，用户要求优先：
@@ -180,14 +193,18 @@ flowchart LR
 
 ## 安装
 
-### Codex
-
 克隆仓库：
 
 ```bash
 git clone https://github.com/Siyue0320/industry-research-skill.git
 cd industry-research-skill
 ```
+
+也可以直接下载 GitHub ZIP，解压后使用其中的 `research-an-industry` 目录。
+
+### Codex
+
+全局安装后对所有项目可用。
 
 Windows PowerShell：
 
@@ -203,7 +220,45 @@ mkdir -p ~/.codex/skills
 cp -R ./research-an-industry ~/.codex/skills/research-an-industry
 ```
 
-安装后刷新或重新启动 Agent，再通过 `$research-an-industry` 显式调用。也可把 `research-an-industry` 目录放入其他兼容 `SKILL.md` 规范的 Agent Skill 目录。
+项目级安装：
+
+```bash
+mkdir -p .codex/skills
+cp -R ./research-an-industry .codex/skills/research-an-industry
+```
+
+通过 `$research-an-industry` 显式调用，也可以直接描述行业研究任务触发。
+
+### Claude Code
+
+全局安装：
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R ./research-an-industry ~/.claude/skills/research-an-industry
+```
+
+Windows PowerShell：
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force .\research-an-industry "$env:USERPROFILE\.claude\skills\research-an-industry"
+```
+
+项目级安装：
+
+```bash
+mkdir -p .claude/skills
+cp -R ./research-an-industry .claude/skills/research-an-industry
+```
+
+Claude Code 支持 Skill 热加载；通过 `/research-an-industry` 或自然语言调用。
+
+### Claude.ai、Claude API 与其他客户端
+
+优先[下载 `research-an-industry.skill`](./dist/research-an-industry.skill)并上传。该文件是标准 ZIP 结构的 Agent Skill 包，内部包含完整 `research-an-industry/` 目录。
+
+若客户端不支持 `.skill` 上传，按其文档导入 `research-an-industry/` 文件夹。不同客户端的自动触发、工具权限和文件输出行为可能不同，应先用快速扫描示例验证。
 
 ## 仓库结构
 
@@ -211,6 +266,8 @@ cp -R ./research-an-industry ~/.codex/skills/research-an-industry
 industry-research-skill/
 ├── README.md
 ├── LICENSE
+├── dist/
+│   └── research-an-industry.skill
 └── research-an-industry/
     ├── SKILL.md
     ├── agents/

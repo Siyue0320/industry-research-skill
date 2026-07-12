@@ -1,6 +1,6 @@
 ---
 name: research-an-industry
-description: 对任意陌生行业开展以决策为导向、以证据为基础的系统研究。用于快速了解行业、制作行业分析或研究报告、判断生命周期与商业模式、测算 TAM/SAM/SOM、分析产业链与竞争格局、评估护城河和估值、识别外部驱动因素、建立景气度指标，或为投资、创业、战略、咨询、求职转行等决策提供依据。
+description: 对任意陌生行业开展以决策为导向、以证据为基础的系统研究。当用户要求研究、分析、比较或评估某个行业、市场、赛道、市场规模、竞争格局、商业模式、行业前景或市场进入机会时使用，服务投资、创业、战略、咨询和求职转行。Use for industry research, market analysis, market sizing, competitive landscape, business model viability, industry outlook, market entry, and sector comparison.
 ---
 
 # 通用行业研究
@@ -17,6 +17,8 @@ description: 对任意陌生行业开展以决策为导向、以证据为基础�
 - 区分事实、推断和假设；为关键事实提供来源。
 - 把未知、争议和可能推翻结论的条件写出来。
 - 使用最新可得资料；不得伪造数据、来源或访问结果。
+- 使用宿主 Agent 已有的检索、浏览、计算和文件能力，不依赖未随 Skill 提供的特定工具或其他 Skill。
+- 默认在对话中交付；只有用户明确要求文件或当前工作流已授权产出文件时才写入磁盘。
 
 ## 按需读取参考资料
 
