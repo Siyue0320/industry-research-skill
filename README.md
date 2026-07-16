@@ -193,6 +193,17 @@ Codex 使用 `$research-an-industry`，Claude Code 使用 `/research-an-industry
 使用 $research-an-industry 比较人形机器人与工业机器人行业。我的目的是决定未来一年优先研究哪个方向。请统一比较口径，从生命周期、商业化可行性、市场规模、产业链、竞争壁垒、估值和景气度进行比较，最后给出选择建议和证伪条件。
 ```
 
+## 完整案例
+
+### AI 数据中心高速光模块行业报告
+
+这个标准研究案例完整展示了 Skill 如何从一个宽泛主题，推进到行业边界、生命周期、假设树、证据核验、市场规模测算、产业链、证伪条件和质量审计。报告研究全球 AI 数据中心 800G/1.6T 高速光模块，重点观察中国供应链与 2026—2028 年市场情景。
+
+- [在线阅读完整 HTML 报告](https://siyue0320.github.io/industry-research-skill/examples/ai-datacenter-optical-modules/)
+- [查看报告 HTML 源文件](docs/examples/ai-datacenter-optical-modules/index.html)
+
+行业研究内容由 `research-an-industry` 组织和约束；HTML 视觉呈现使用 [Kami](https://github.com/tw93/Kami) Long Doc 模板完成。研究方法与排版工具相互独立。
+
 ## 安装
 
 克隆仓库：
@@ -268,6 +279,11 @@ Claude Code 支持 Skill 热加载；通过 `/research-an-industry` 或自然语
 industry-research-skill/
 ├── README.md
 ├── LICENSE
+├── docs/
+│   ├── index.html
+│   └── examples/
+│       └── ai-datacenter-optical-modules/
+│           └── index.html
 ├── dist/
 │   └── research-an-industry.skill
 └── research-an-industry/

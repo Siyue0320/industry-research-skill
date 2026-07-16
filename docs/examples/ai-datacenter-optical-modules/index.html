@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     LONG DOCUMENT TEMPLATE · parchment design system
+     多页 A4 白皮书/技术报告/年度总结
+     结构：封面 -> 目录 -> 执行摘要 -> 正文章节 -> 附录
+     ================================================================== -->
+<html lang="zh-CN" data-theme="kami">
+<head>
+<meta charset="UTF-8">
+<title>AI 数据中心高速光模块行业报告</title>
+<meta name="author" content="行业研究示例">
+<meta name="description" content="全球 AI 数据中心 800G/1.6T 高速光模块行业研究，覆盖需求、市场规模、产业链、竞争、风险与跟踪框架。">
+<meta name="keywords" content="AI 数据中心,高速光模块,800G,1.6T,CPO,行业研究">
+<meta name="generator" content="Kami">
+<style>
+  /* Regular weight */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* Bold weight - W05 for all bold variants */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm 22mm 22mm 22mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 8pt;
+      color: #6b6a64;
+    }
+
+    @bottom-center {
+      content: counter(page) "  ·  AI 数据中心高速光模块行业报告";
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f5f4ed;
+    --ivory:     #faf9f5;
+    --near-black:#141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #504e49;
+    --stone:     #6b6a64;
+    --brand:     #1B365D;
+    --border:    #e8e6dc;
+    --border-soft:#e5e3d8;
+    --tag-bg:    #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: var(--serif);
+
+    --rhythm-module:  14pt;
+    --rhythm-section: 18pt;
+  }
+
+  html, body { background: var(--parchment); }
+
+  @media screen {
+    body { max-width: 210mm; margin: 0 auto; padding: 20mm 22mm 22mm 22mm; }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .sans {
+    font-family: var(--sans);
+  }
+
+  /* ========== COVER ========== */
+  .cover {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40mm 0 0 0;
+    break-after: page;
+  }
+  .cover-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8pt;
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1.5pt;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 18pt;
+  }
+  .cover-eyebrow::before {
+    content: "";
+    width: 9pt;
+    height: 1.5pt;
+    border-radius: 0.75pt;
+    background: var(--brand);
+    flex-shrink: 0;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.15;
+    letter-spacing: 0.3pt;
+    margin-bottom: 16pt;
+  }
+  .cover-sub {
+    font-family: var(--sans);
+    font-size: 14pt;
+    color: var(--olive);
+    line-height: 1.5;
+    max-width: 85%;
+    margin-bottom: 30pt;
+  }
+  .cover-meta {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--stone);
+    line-height: 1.5;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-weight: 500;
+  }
+
+  /* ========== TOC（目录）========== */
+  .toc { break-after: page; }
+  .toc h2 {
+    font-size: 22pt;
+    font-weight: 500;
+    margin-bottom: var(--rhythm-module);
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6pt 0;
+    border-bottom: 0.3pt dotted var(--border);
+    font-size: 11pt;
+  }
+  .toc-item:last-of-type { border-bottom: none; }
+  .toc-num {
+    color: var(--brand);
+    font-weight: 500;
+    min-width: 30pt;
+  }
+  .toc-title {
+    flex: 1;
+    color: var(--near-black);
+    padding-left: 6pt;
+  }
+  .toc-page {
+    color: var(--stone);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========== HEADINGS ========== */
+  h1 {
+    font-size: 22pt;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 10pt 0;
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+    color: var(--near-black);
+    break-after: avoid;
+  }
+
+  h2 {
+    font-size: 16pt;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 24pt 0 8pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+    string-set: section-title content();
+  }
+
+  h3 {
+    font-size: 13pt;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 18pt 0 6pt 0;
+    color: var(--dark-warm);
+    break-after: avoid;
+  }
+
+  .chapter-num {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    margin-bottom: 6pt;
+  }
+
+  /* ========== PARAGRAPHS ========== */
+  p {
+    margin: 0 0 10pt 0;
+    line-height: 1.55;
+    color: var(--near-black);
+    widows: 2;
+    orphans: 2;
+  }
+
+  .lead {
+    font-size: 12pt;
+    line-height: 1.55;
+    color: var(--dark-warm);
+    margin-bottom: var(--rhythm-module);
+  }
+
+  .hl { color: var(--brand); font-weight: 500; }
+  strong { font-weight: 500; }
+
+  /* ========== LISTS ========== */
+  ul, ol {
+    margin: 6pt 0 10pt 0;
+    padding-left: 20pt;
+    line-height: 1.55;
+  }
+  ul li::marker { color: var(--brand); }
+  ol li::marker { color: var(--brand); font-weight: 500; }
+
+  /* ========== QUOTE ========== */
+  blockquote, .quote {
+    border-left: 2pt solid var(--brand);
+    margin: 12pt 0;
+    padding: 4pt 0 4pt 16pt;
+    color: var(--olive);
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  blockquote .cite, .quote .cite {
+    display: block;
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 4pt;
+  }
+
+  /* ========== CODE ========== */
+  /* Mono first for English glyphs, then CJK fallback so Chinese comments
+     inside code/pre render correctly. A mono-only chain causes missing
+     glyphs rendered as "?" or missing-glyph boxes in WeasyPrint when the system lacks
+     a mono font with CJK coverage. */
+  code {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    background: var(--ivory);
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+    color: var(--dark-warm);
+  }
+  pre {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    line-height: 1.5;
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 10pt 0;
+    white-space: pre-wrap;
+    color: var(--near-black);
+    break-inside: avoid;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+
+  /* ========== TABLE (kami-table) ========== */
+  table, .kami-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 12pt 0;
+    break-inside: avoid;
+  }
+  table th, .kami-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--dark-warm);
+    padding: 6pt 8pt;
+    border-bottom: 1pt solid var(--border);
+    background: transparent;
+  }
+  table td, .kami-table td {
+    padding: 5pt 8pt;
+    border-bottom: 0.3pt solid var(--border-soft);
+    vertical-align: top;
+  }
+  table.compact th, .kami-table.compact th { padding: 3pt 6pt; font-size: 8pt; }
+  table.compact td, .kami-table.compact td { padding: 2pt 6pt; font-size: 8pt; line-height: 1.4; }
+  table.financial td:not(:first-child), .kami-table.financial td:not(:first-child) {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  table.financial th:not(:first-child), .kami-table.financial th:not(:first-child) { text-align: right; }
+  table.striped tbody tr:nth-child(even) td, .kami-table.striped tbody tr:nth-child(even) td {
+    background: var(--ivory);
+  }
+  table .total td, .kami-table .total td {
+    font-weight: 500; border-top: 1pt solid var(--brand); border-bottom: none; color: var(--near-black);
+  }
+
+  /* ========== CALLOUT ========== */
+  .callout {
+    background: var(--ivory);
+    border-left: 2pt solid var(--brand);
+    padding: 10pt 14pt;
+    border-radius: 3pt;
+    margin: 12pt 0;
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  .callout blockquote,
+  .callout .quote {
+    border-left: none;
+    padding-left: 0;
+    margin: 6pt 0;
+    color: var(--olive);
+  }
+  .callout blockquote:first-child,
+  .callout .quote:first-child { margin-top: 0; }
+  .callout blockquote:last-child,
+  .callout .quote:last-child  { margin-bottom: 0; }
+
+  .takeaway {
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .takeaway-label {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    margin-bottom: 4pt;
+  }
+
+  /* ========== TAG ========== */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-family: var(--sans);
+    font-size: 9pt;
+    font-weight: 500;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    margin-right: 4pt;
+  }
+
+  /* ========== FIGURE ========== */
+  figure {
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    border-radius: 4pt;
+  }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 6pt;
+    text-align: center;
+  }
+
+  /* ========== EXECUTIVE SUMMARY ========== */
+  .exec-summary {
+    background: var(--ivory);
+    border-left: 1.4pt solid var(--brand);
+    border-radius: 6pt;
+    padding: 16pt 20pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .exec-summary h2 {
+    margin-top: 0;
+    font-size: 13pt;
+  }
+
+  /* ========== CHAPTER BREAK ========== */
+  .chapter { break-before: page; }
+
+  /* ========== REPORT COMPONENTS ========== */
+  a { color: inherit; text-decoration: none; }
+  .toc a { display: block; }
+  .glance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8pt;
+    margin: 14pt 0;
+  }
+  .glance-item {
+    min-height: 72pt;
+    border-top: 1.4pt solid var(--brand);
+    background: var(--ivory);
+    padding: 10pt;
+    break-inside: avoid;
+  }
+  .glance-value {
+    color: var(--brand);
+    font-size: 19pt;
+    font-weight: 500;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .glance-label { margin-top: 5pt; color: var(--stone); font-size: 8.5pt; line-height: 1.4; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6pt; margin: 8pt 0 12pt; }
+  .tag.inference { background: #EAE9E2; color: var(--olive); }
+  .tag.hypothesis { background: transparent; color: var(--stone); border: 0.5pt solid var(--border); }
+  .table-scroll { width: 100%; overflow-x: auto; }
+  .table-scroll table { min-width: 620px; }
+  .claim { color: var(--dark-warm); font-size: 11.5pt; }
+  .source-cue { color: var(--stone); font-size: 9pt; }
+  .source-list { list-style: none; padding-left: 0; }
+  .source-list li { margin: 0 0 7pt; overflow-wrap: anywhere; }
+  .source-list a { color: var(--brand); border-bottom: 0.3pt solid var(--border); }
+  figure svg { width: 100%; height: auto; max-height: 118mm; display: block; }
+  .audit-pass { color: var(--brand); font-weight: 500; }
+  .small { color: var(--stone); font-size: 8.5pt; line-height: 1.45; }
+  .page-note { margin-top: 18pt; padding-top: 8pt; border-top: 0.3pt solid var(--border); }
+
+  @media screen and (max-width: 760px) {
+    body { max-width: none; padding: 24px 18px 36px; font-size: 10.5pt; }
+    .cover { min-height: calc(100vh - 60px); padding-top: 18vh; }
+    .cover-title { font-size: 30pt; }
+    .cover-sub { max-width: 100%; font-size: 12pt; }
+    .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chapter { break-before: auto; padding-top: 30pt; }
+    .toc { break-after: auto; padding-bottom: 18pt; }
+    figure { overflow-x: auto; }
+    figure svg { min-width: 620px; }
+  }
+
+  @media screen and (max-width: 420px) {
+    .cover-title { font-size: 26pt; }
+    .glance-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 19pt; }
+    h2 { font-size: 14pt; }
+  }
+</style>
+</head>
+<body>
+<!-- ═════════════ COVER ═════════════ -->
+<section class="cover">
+  <div>
+    <div class="cover-eyebrow">行业研究 · 标准版</div>
+    <div class="cover-title">AI 数据中心<br>高速光模块行业报告</div>
+    <div class="cover-sub">全球 800G/1.6T 需求、中国供应链与 2026—2028 年市场情景</div>
+  </div>
+  <div class="cover-meta">
+    <strong>Industry Research Example</strong><br>
+    研究期间 2026—2028  ·  数据截止 2026.07.16<br>
+    全球需求 · 中国供应链 · 决策导向
+  </div>
+</section>
+
+<!-- ═════════════ 目录 ═════════════ -->
+<section class="toc">
+  <h2>目录</h2>
+  <a href="#summary"><div class="toc-item"><span class="toc-num">01</span><span class="toc-title">执行摘要：多代并行，而非单代替换</span></div></a>
+  <a href="#scope"><div class="toc-item"><span class="toc-num">02</span><span class="toc-title">研究边界与判断方法</span></div></a>
+  <a href="#lifecycle"><div class="toc-item"><span class="toc-num">03</span><span class="toc-title">生命周期：800G 放量，1.6T 导入</span></div></a>
+  <a href="#demand"><div class="toc-item"><span class="toc-num">04</span><span class="toc-title">需求：AI 网络收入验证高速互连景气</span></div></a>
+  <a href="#sizing"><div class="toc-item"><span class="toc-num">05</span><span class="toc-title">市场测算：基准 TAM 由 90 亿增至 134 亿美元</span></div></a>
+  <a href="#chain"><div class="toc-item"><span class="toc-num">06</span><span class="toc-title">产业链与价值分配</span></div></a>
+  <a href="#risks"><div class="toc-item"><span class="toc-num">07</span><span class="toc-title">竞争判断、反方证据与证伪条件</span></div></a>
+  <a href="#actions"><div class="toc-item"><span class="toc-num">08</span><span class="toc-title">结论、行动清单与来源</span></div></a>
+</section>
+
+<!-- ═════════════ Chapter 01 ═════════════ -->
+<section class="chapter" id="summary">
+  <div class="chapter-num">01 · Executive Summary</div>
+  <h1>高速光模块进入多代并行期</h1>
+  <p class="lead claim">未来三年的主线不是「1.6T 立即取代 800G」，而是 <span class="hl">800G 继续放量、1.6T 爬坡、CPO 开始导入</span>。需求由 AI 集群规模和网络拓扑共同驱动，供给端则从紧缺逐步转向产能、良率与价格竞争。</p>
+
+  <div class="legend" aria-label="证据标记说明">
+    <span class="tag">事实</span>
+    <span class="tag inference">推断</span>
+    <span class="tag hypothesis">假设</span>
+  </div>
+
+  <div class="glance-grid">
+    <div class="glance-item"><div class="glance-value">$9.0B</div><div class="glance-label">2026 年 800G/1.6T 基准 TAM</div></div>
+    <div class="glance-item"><div class="glance-value">$13.4B</div><div class="glance-label">2028 年基准 TAM</div></div>
+    <div class="glance-item"><div class="glance-value">22%</div><div class="glance-label">基准情景 2026—2028 CAGR</div></div>
+    <div class="glance-item"><div class="glance-value">+199%</div><div class="glance-label">NVIDIA 数据中心网络收入同比增速</div></div>
+  </div>
+
+  <h2>五个结论</h2>
+  <ol>
+    <li><span class="tag">事实</span> IEEE 802.3df-2024 已获批，800G 已进入规模部署期；截至报告日，IEEE P802.3dj 仍在流程中，1.6T 处于产品导入和客户验证阶段。</li>
+    <li><span class="tag">事实</span> NVIDIA 2026 财年第一季度数据中心网络收入为 <span class="hl">148 亿美元</span>，同比增长 <span class="hl">199%</span>，网络需求增长快于同期数据中心整体收入。</li>
+    <li><span class="tag inference">推断</span> 2026—2028 年的收入增长由出货量与产品代际共同驱动，但 ASP 下降会使行业收入增速低于端口与模块出货增速。</li>
+    <li><span class="tag inference">推断</span> 价值更可能留在 InP 激光器、DSP、光引擎、先进封装和头部模块厂商，而非通用结构件与低端组装。</li>
+    <li><span class="tag hypothesis">假设</span> 基准情景下，全球 800G/1.6T 数通光模块 TAM 从 2026 年约 <span class="hl">90 亿美元</span>增长至 2028 年约 <span class="hl">134 亿美元</span>。</li>
+  </ol>
+
+  <div class="takeaway">
+    <div class="takeaway-label">本报告回答的决策问题</div>
+    未来三年，AI 数据中心高速光模块的增长确定性来自哪里，价值主要由哪些环节获取，哪些变量可能使当前高景气判断失效？
+  </div>
+
+  <p class="small page-note">说明：报告将可核验信息标为「事实」，基于事实的逻辑延伸标为「推断」，需要未来数据验证的判断标为「假设」。市场规模为情景测算，不是官方预测。</p>
+</section>
+
+<!-- ═════════════ Chapter 02 ═════════════ -->
+<section class="chapter" id="scope">
+  <div class="chapter-num">02 · Scope &amp; Method</div>
+  <h1>先固定边界，再讨论增长</h1>
+  <p class="lead claim">「光模块市场」包含电信、数据中心、城域相干和多种速率，直接引用总市场数字会高估目标机会。本报告只研究 AI 数据中心内部的 800G 与 1.6T 可插拔模块，并把 CPO 作为替代技术观察。</p>
+
+  <h2>纳入与排除</h2>
+  <div class="table-scroll">
+    <table class="striped">
+      <thead><tr><th>边界</th><th>具体范围</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>纳入</td><td>数据中心内部 800G、1.6T 可插拔光模块</td><td>直接对应 AI 集群高速互连需求</td></tr>
+        <tr><td>纳入</td><td>前端网络、scale-out 与部分 scale-up</td><td>决定端口数、连接距离和光连接渗透率</td></tr>
+        <tr><td>纳入</td><td>EML、硅光、DSP、驱动器、TIA、光引擎、封装测试</td><td>用于判断价值分配与供给瓶颈</td></tr>
+        <tr><td>观察</td><td>CPO 与 LPO</td><td>可能改变功耗、成本和产业链分工</td></tr>
+        <tr><td>排除</td><td>传统电信传输、400ZR/800ZR 城域相干</td><td>客户、距离与技术口径不同</td></tr>
+        <tr><td>排除</td><td>400G 及以下独立市场、光纤光缆、交换芯片与 GPU 全市场</td><td>避免把邻接市场并入目标 TAM</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>判断链条</h2>
+  <p>研究从 4 个层级推进：先检查 AI 资本开支是否转化为网络需求，再判断速率代际和光连接渗透率，随后核对上游产能与头部厂商交付，最后用市场口径与证伪条件约束结论。每个层级至少保留一个可持续跟踪的指标。</p>
+  <pre><code>AI 资本开支
+→ 加速器与交换端口
+→ 光连接数量与速率
+→ 800G / 1.6T 模块出货
+→ 收入、利润率与产业链价值</code></pre>
+
+  <h2>口径纪律</h2>
+  <p><span class="tag">事实</span> Cignal AI 与 LightCounting 的公开数字存在显著差异：前者给出 2026 年高速数通光模块市场接近 120 亿美元，后者在更宽口径下给出 260 亿美元。两者不能直接互证，本报告以 Cignal 为基础锚点，用 LightCounting 做上限检查。</p>
+  <div class="callout">市场测算最容易出错的地方不是公式，而是把不同产品、年份、币种与区域的数字放进同一个分母。本报告所有情景都保留基期、占比和增速，确保可以复算。</div>
+</section>
+
+<!-- ═════════════ Chapter 03 ═════════════ -->
+<section class="chapter" id="lifecycle">
+  <div class="chapter-num">03 · Lifecycle</div>
+  <h1>800G 放量，1.6T 导入，CPO 尚未改写主流</h1>
+  <p class="lead claim">高速光模块不是单一生命周期。800G 已进入快速成长后期，1.6T 正从导入期迈向成长初期，LPO 与 CPO 仍需跨过客户验证、封装良率、维修和生态门槛。</p>
+
+  <figure aria-labelledby="lifecycle-caption">
+    <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="高速光互连子行业生命周期">
+      <defs><pattern id="dots-life" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#E3E2DC"/></pattern></defs>
+      <rect width="960" height="400" fill="#f5f4ed"/>
+      <rect width="960" height="400" fill="url(#dots-life)" opacity="0.55"/>
+      <text x="64" y="36" fill="#1B365D" font-size="14" font-weight="500" font-family="Consolas, monospace" letter-spacing="3">FIGURE  1</text>
+      <text x="208" y="36" fill="#504e49" font-size="14" font-family="Consolas, monospace" letter-spacing="3">高速光互连子行业生命周期</text>
+      <line x1="64" y1="52" x2="896" y2="52" stroke="#1B365D" stroke-width="1"/>
+
+      <line x1="224" y1="164" x2="288" y2="164" stroke="#504e49" stroke-width="2"/>
+      <path d="M288 164 L276 156 L276 172 Z" fill="#504e49"/>
+      <line x1="448" y1="164" x2="512" y2="164" stroke="#504e49" stroke-width="2"/>
+      <path d="M512 164 L500 156 L500 172 Z" fill="#504e49"/>
+      <line x1="672" y1="164" x2="736" y2="164" stroke="#504e49" stroke-width="2"/>
+      <path d="M736 164 L724 156 L724 172 Z" fill="#504e49"/>
+
+      <rect x="64" y="120" width="160" height="88" rx="8" fill="#faf9f5" stroke="#b8b7b0"/>
+      <text x="144" y="156" text-anchor="middle" fill="#141413" font-size="22" font-family="serif">验证</text>
+      <text x="144" y="184" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="serif">方案与客户认证</text>
+
+      <rect x="288" y="120" width="160" height="88" rx="8" fill="#EEF2F7" stroke="#1B365D" stroke-width="2"/>
+      <text x="368" y="156" text-anchor="middle" fill="#1B365D" font-size="22" font-weight="500" font-family="serif">导入</text>
+      <text x="368" y="184" text-anchor="middle" fill="#504e49" font-size="15" font-family="serif">开始交付与爬坡</text>
+
+      <rect x="512" y="120" width="160" height="88" rx="8" fill="#EEF2F7" stroke="#1B365D" stroke-width="2"/>
+      <text x="592" y="156" text-anchor="middle" fill="#1B365D" font-size="22" font-weight="500" font-family="serif">成长</text>
+      <text x="592" y="184" text-anchor="middle" fill="#504e49" font-size="15" font-family="serif">规模放量与扩产</text>
+
+      <rect x="736" y="120" width="160" height="88" rx="8" fill="#faf9f5" stroke="#b8b7b0"/>
+      <text x="816" y="156" text-anchor="middle" fill="#141413" font-size="22" font-family="serif">成熟</text>
+      <text x="816" y="184" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="serif">降价与效率竞争</text>
+
+      <line x1="144" y1="208" x2="144" y2="248" stroke="#b8b7b0" stroke-width="1"/>
+      <text x="144" y="276" text-anchor="middle" fill="#504e49" font-size="18" font-family="serif">LPO · 早期验证</text>
+      <line x1="368" y1="208" x2="368" y2="304" stroke="#1B365D" stroke-width="1"/>
+      <text x="368" y="332" text-anchor="middle" fill="#1B365D" font-size="18" font-weight="500" font-family="serif">1.6T · 导入至成长初期</text>
+      <line x1="592" y1="208" x2="592" y2="248" stroke="#1B365D" stroke-width="1"/>
+      <text x="592" y="276" text-anchor="middle" fill="#1B365D" font-size="18" font-weight="500" font-family="serif">800G · 快速成长后期</text>
+      <text x="816" y="276" text-anchor="middle" fill="#504e49" font-size="18" font-family="serif">CPO · 商业化前期</text>
+    </svg>
+    <figcaption id="lifecycle-caption">图 1｜可插拔模块仍是近期主流，但内部已出现速率和技术路线分层。示意重绘。</figcaption>
+  </figure>
+
+  <div class="table-scroll">
+    <table class="striped">
+      <thead><tr><th>子行业</th><th>当前阶段</th><th>判断依据与含义</th></tr></thead>
+      <tbody>
+        <tr><td>800G 可插拔模块</td><td>快速成长后期</td><td>标准已获批并规模部署；需求仍强，但 ASP 下降和产能释放将逐步出现 <a href="#ref1">[1]</a></td></tr>
+        <tr><td>1.6T 可插拔模块</td><td>导入期至成长初期</td><td>开始放量；技术方案、客户认证和供应能力仍在形成，相关 IEEE 项目仍在流程中 <a href="#ref2">[2]</a></td></tr>
+        <tr><td>LPO</td><td>早期验证</td><td>潜在优势是降低功耗和成本，跨客户通用性仍待验证</td></tr>
+        <tr><td>CPO</td><td>商业化前期</td><td>长期价值高，维修、封装、生态与部署节奏决定替代速度</td></tr>
+        <tr><td>上游 InP 激光器</td><td>产能扩张期</td><td>2023—2025 年供应偏紧，2026 年约束预计缓解；利润支撑可能减弱</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="takeaway"><div class="takeaway-label">So what</div>研究对象不能只写「光模块」。不同速率、形态和上游环节处在不同阶段，增长、利润和风险的领先指标也不相同。</div>
+</section>
+
+<!-- ═════════════ Chapter 04 ═════════════ -->
+<section class="chapter" id="demand">
+  <div class="chapter-num">04 · Demand</div>
+  <h1>需求确定性来自网络，而不只来自 GPU</h1>
+  <p class="lead claim">AI 集群扩大并不自动等于光模块等比例增长。真正决定需求的是加速器数量、每个加速器需要的网络连接、光连接渗透率，以及每条连接两端的模块数量。</p>
+
+  <h2>公开数据已给出强景气信号</h2>
+  <p><span class="tag">事实</span> NVIDIA 截至 2026 年 4 月 26 日的季度，数据中心收入为 <span class="hl">752 亿美元</span>，同比增长 <span class="hl">92%</span>；其中数据中心网络收入为 <span class="hl">148 亿美元</span>，同比增长 <span class="hl">199%</span>。网络收入增速显著高于数据中心整体收入，说明高速互连已成为 AI 基础设施扩张的独立增长项 <a href="#ref3">[3]</a>。</p>
+  <p><span class="tag">事实</span> Meta 给出的 2026 年资本开支指引为 <span class="hl">1,150亿—1,350 亿美元</span>，并包含融资租赁本金支付。大型云厂商维持高投入，为交换端口、光连接和高速模块需求提供上游预算基础 <a href="#ref4">[4]</a>。</p>
+
+  <h2>需求公式与四个跟踪变量</h2>
+  <pre><code>光模块需求
+≈ AI 加速器数量
+× 每个加速器对应的网络连接数
+× 光连接渗透率
+× 每条连接两端所需模块</code></pre>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>变量</th><th>向上驱动</th><th>反向风险</th><th>优先观察</th></tr></thead>
+      <tbody>
+        <tr><td>加速器数量</td><td>训练与推理集群扩容</td><td>资本开支下调、部署延迟</td><td>云厂商资本开支与 GPU 出货</td></tr>
+        <tr><td>单加速器连接数</td><td>更大集群、更高网络冗余</td><td>拓扑优化降低端口需求</td><td>系统架构与交换层级</td></tr>
+        <tr><td>光连接渗透率</td><td>速率提升、距离增加</td><td>铜互连覆盖更多短距场景</td><td>scale-up 与 scale-out 方案</td></tr>
+        <tr><td>连接两端模块数</td><td>可插拔模块保持主流</td><td>CPO 改变模块形态与计数</td><td>CPO 量产与客户部署时间</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>假设树</h2>
+  <div class="table-scroll">
+    <table class="striped">
+      <thead><tr><th>关键假设</th><th>状态</th><th>置信度</th></tr></thead>
+      <tbody>
+        <tr><td>AI 资本开支继续转化为高速光互连需求</td><td>基本成立</td><td>高</td></tr>
+        <tr><td>1.6T 放量扩大市场，而非只替代 800G</td><td>部分成立</td><td>中高</td></tr>
+        <tr><td>上游光芯片紧缺继续支撑模块利润率</td><td>正在减弱</td><td>高</td></tr>
+        <tr><td>中国头部厂商继续获取全球份额</td><td>部分成立</td><td>中高</td></tr>
+        <tr><td>2028 年前可插拔模块仍为主流</td><td>尚待验证</td><td>中</td></tr>
+        <tr><td>行业收入增速长期等于出货量增速</td><td>不成立</td><td>高</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">核心监测指标应从「GPU 出货多少」进一步落到「每单位 AI 算力需要多少条光连接」。后者才直接连接光模块出货与产品结构。</div>
+</section>
+
+<!-- ═════════════ Chapter 05 ═════════════ -->
+<section class="chapter" id="sizing">
+  <div class="chapter-num">05 · Market Sizing</div>
+  <h1>基准 TAM 从 90 亿增至 134 亿美元</h1>
+  <p class="lead claim">以 Cignal AI 的 2026 年高速数通光模块市场接近 120 亿美元为基础锚点，若 800G/1.6T 收入占比为 75%，则目标市场约为 90 亿美元。按 22% 年复合增长率计算，2028 年约为 134 亿美元。</p>
+
+  <h2>外部锚点存在口径差异</h2>
+  <p><span class="tag">事实</span> Cignal AI 估计 2024 年全球高速数通光模块市场约 90 亿美元，400G/800G 合计出货超过 2,000 万只，并预计 2026 年市场接近 120 亿美元 <a href="#ref5">[5]</a>。LightCounting 在更宽口径下给出 2025 年 165 亿美元、2026 年 260 亿美元 <a href="#ref6">[6]</a>。报告不对两者做简单平均。</p>
+
+  <pre><code>800G/1.6T TAM（2026）
+= 120 亿美元高速数通市场 × 800G/1.6T 收入占比
+
+2028 TAM
+= 2026 TAM ×（1 + 年复合增长率）²</code></pre>
+
+  <figure aria-labelledby="sizing-caption">
+    <svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026 与 2028 年三种市场规模情景">
+      <defs><pattern id="dots-size" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#E3E2DC"/></pattern></defs>
+      <rect width="960" height="520" fill="#f5f4ed"/>
+      <rect width="960" height="520" fill="url(#dots-size)" opacity="0.55"/>
+      <text x="64" y="36" fill="#1B365D" font-size="14" font-weight="500" font-family="Consolas, monospace" letter-spacing="3">FIGURE  2</text>
+      <text x="208" y="36" fill="#504e49" font-size="14" font-family="Consolas, monospace" letter-spacing="3">800G / 1.6T 市场情景 · 十亿美元</text>
+      <line x1="64" y1="52" x2="896" y2="52" stroke="#1B365D" stroke-width="1"/>
+
+      <line x1="104" y1="84" x2="880" y2="84" stroke="#e8e7e1"/><text x="92" y="88" text-anchor="end" fill="#6b6a64" font-size="14">20</text>
+      <line x1="104" y1="164" x2="880" y2="164" stroke="#e8e7e1"/><text x="92" y="168" text-anchor="end" fill="#6b6a64" font-size="14">15</text>
+      <line x1="104" y1="244" x2="880" y2="244" stroke="#e8e7e1"/><text x="92" y="248" text-anchor="end" fill="#6b6a64" font-size="14">10</text>
+      <line x1="104" y1="324" x2="880" y2="324" stroke="#e8e7e1"/><text x="92" y="328" text-anchor="end" fill="#6b6a64" font-size="14">5</text>
+      <line x1="104" y1="404" x2="880" y2="404" stroke="#504e49" stroke-width="1"/><text x="92" y="408" text-anchor="end" fill="#6b6a64" font-size="14">0</text>
+
+      <rect x="168" y="288" width="56" height="116" rx="2" fill="#504e49"/><text x="196" y="276" text-anchor="middle" fill="#141413" font-size="17">7.2</text>
+      <rect x="232" y="264" width="56" height="140" rx="2" fill="#1B365D"/><text x="260" y="252" text-anchor="middle" fill="#141413" font-size="17">8.7</text>
+      <text x="228" y="440" text-anchor="middle" fill="#141413" font-size="18">保守</text>
+
+      <rect x="400" y="260" width="56" height="144" rx="2" fill="#504e49"/><text x="428" y="248" text-anchor="middle" fill="#141413" font-size="17">9.0</text>
+      <rect x="464" y="192" width="56" height="212" rx="2" fill="#1B365D"/><text x="492" y="180" text-anchor="middle" fill="#141413" font-size="17">13.4</text>
+      <text x="460" y="440" text-anchor="middle" fill="#1B365D" font-size="18" font-weight="500">基准</text>
+
+      <rect x="632" y="240" width="56" height="164" rx="2" fill="#504e49"/><text x="660" y="228" text-anchor="middle" fill="#141413" font-size="17">10.2</text>
+      <rect x="696" y="104" width="56" height="300" rx="2" fill="#1B365D"/><text x="724" y="92" text-anchor="middle" fill="#141413" font-size="17">18.6</text>
+      <text x="692" y="440" text-anchor="middle" fill="#141413" font-size="18">乐观</text>
+
+      <rect x="312" y="480" width="20" height="12" fill="#504e49"/><text x="344" y="492" fill="#504e49" font-size="15">2026</text>
+      <rect x="480" y="480" width="20" height="12" fill="#1B365D"/><text x="512" y="492" fill="#504e49" font-size="15">2028</text>
+    </svg>
+    <figcaption id="sizing-caption">图 2｜2028 年 TAM 对 1.6T 放量、ASP 与 CPO 渗透率高度敏感；基准情景不是单点承诺。</figcaption>
+  </figure>
+
+  <div class="table-scroll">
+    <table class="financial striped">
+      <thead><tr><th>情景</th><th>800G/1.6T 占比</th><th>2026 TAM</th><th>2026—2028 CAGR</th><th>2028 TAM</th></tr></thead>
+      <tbody>
+        <tr><td>保守</td><td>60%</td><td>72 亿美元</td><td>10%</td><td>87 亿美元</td></tr>
+        <tr class="total"><td>基准</td><td>75%</td><td>90 亿美元</td><td>22%</td><td>134 亿美元</td></tr>
+        <tr><td>乐观</td><td>85%</td><td>102 亿美元</td><td>35%</td><td>186 亿美元</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>从 TAM 到 SAM，不补写 SOM</h2>
+  <p><span class="tag hypothesis">假设</span> 若商用独立模块厂商可进入市场约占 TAM 的 70%，基准 SAM 为 <span class="hl">63 亿美元</span>。由于没有指定目标公司、客户资格、产能和份额，本报告不编写 SOM。</p>
+  <p>最关键的敏感变量是 1.6T 出货、800G ASP、CPO 渗透率、云资本开支和单加速器光连接数量。任何一项发生结构性改变，都应重算三种情景，而不是只修改结论文字。</p>
+</section>
+
+<!-- ═════════════ Chapter 06 ═════════════ -->
+<section class="chapter" id="chain">
+  <div class="chapter-num">06 · Value Chain</div>
+  <h1>价值集中在稀缺器件、光引擎与规模交付</h1>
+  <p class="lead claim">行业收入增长不会平均分配给所有环节。能控制工艺、产能、良率和客户认证的环节拥有更强议价能力；标准化程度高的结构件与低端组装更容易陷入价格竞争。</p>
+
+  <figure aria-labelledby="chain-caption">
+    <svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="高速光模块产业链">
+      <defs><pattern id="dots-chain" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#E3E2DC"/></pattern></defs>
+      <rect width="960" height="400" fill="#f5f4ed"/>
+      <rect width="960" height="400" fill="url(#dots-chain)" opacity="0.55"/>
+      <text x="64" y="36" fill="#1B365D" font-size="14" font-weight="500" font-family="Consolas, monospace" letter-spacing="3">FIGURE  3</text>
+      <text x="208" y="36" fill="#504e49" font-size="14" font-family="Consolas, monospace" letter-spacing="3">高速光模块产业链与价值流向</text>
+      <line x1="64" y1="52" x2="896" y2="52" stroke="#1B365D" stroke-width="1"/>
+
+      <rect x="48" y="136" width="144" height="96" rx="8" fill="#faf9f5" stroke="#504e49"/>
+      <text x="120" y="172" text-anchor="middle" fill="#141413" font-size="20" font-family="serif">核心器件</text>
+      <text x="120" y="200" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="serif">InP · DSP · TIA</text>
+
+      <line x1="192" y1="184" x2="224" y2="184" stroke="#504e49" stroke-width="2"/><path d="M224 184 L212 176 L212 192 Z" fill="#504e49"/>
+      <rect x="224" y="136" width="144" height="96" rx="8" fill="#EEF2F7" stroke="#1B365D" stroke-width="2"/>
+      <text x="296" y="172" text-anchor="middle" fill="#1B365D" font-size="20" font-weight="500" font-family="serif">光引擎</text>
+      <text x="296" y="200" text-anchor="middle" fill="#504e49" font-size="15" font-family="serif">光电协同 · 耦合</text>
+
+      <line x1="368" y1="184" x2="400" y2="184" stroke="#1B365D" stroke-width="2"/><path d="M400 184 L388 176 L388 192 Z" fill="#1B365D"/>
+      <rect x="400" y="136" width="144" height="96" rx="8" fill="#EEF2F7" stroke="#1B365D" stroke-width="2"/>
+      <text x="472" y="172" text-anchor="middle" fill="#1B365D" font-size="20" font-weight="500" font-family="serif">模块制造</text>
+      <text x="472" y="200" text-anchor="middle" fill="#504e49" font-size="15" font-family="serif">封装 · 测试 · 交付</text>
+
+      <line x1="544" y1="184" x2="576" y2="184" stroke="#504e49" stroke-width="2"/><path d="M576 184 L564 176 L564 192 Z" fill="#504e49"/>
+      <rect x="576" y="136" width="144" height="96" rx="8" fill="#faf9f5" stroke="#504e49"/>
+      <text x="648" y="172" text-anchor="middle" fill="#141413" font-size="20" font-family="serif">系统集成</text>
+      <text x="648" y="200" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="serif">交换机 · AI 系统</text>
+
+      <line x1="720" y1="184" x2="752" y2="184" stroke="#504e49" stroke-width="2"/><path d="M752 184 L740 176 L740 192 Z" fill="#504e49"/>
+      <rect x="752" y="136" width="160" height="96" rx="8" fill="#faf9f5" stroke="#504e49"/>
+      <text x="832" y="172" text-anchor="middle" fill="#141413" font-size="20" font-family="serif">终端需求</text>
+      <text x="832" y="200" text-anchor="middle" fill="#6b6a64" font-size="15" font-family="serif">云厂商 · 数据中心</text>
+
+      <line x1="120" y1="232" x2="120" y2="280" stroke="#b8b7b0"/>
+      <line x1="296" y1="232" x2="296" y2="280" stroke="#1B365D"/>
+      <line x1="472" y1="232" x2="472" y2="280" stroke="#1B365D"/>
+      <line x1="648" y1="232" x2="648" y2="280" stroke="#b8b7b0"/>
+      <line x1="832" y1="232" x2="832" y2="280" stroke="#b8b7b0"/>
+      <text x="120" y="312" text-anchor="middle" fill="#504e49" font-size="16" font-family="serif">工艺与产能</text>
+      <text x="296" y="312" text-anchor="middle" fill="#1B365D" font-size="16" font-weight="500" font-family="serif">良率与封装</text>
+      <text x="472" y="312" text-anchor="middle" fill="#1B365D" font-size="16" font-weight="500" font-family="serif">认证与规模交付</text>
+      <text x="648" y="312" text-anchor="middle" fill="#504e49" font-size="16" font-family="serif">系统协同</text>
+      <text x="832" y="312" text-anchor="middle" fill="#504e49" font-size="16" font-family="serif">资本开支</text>
+    </svg>
+    <figcaption id="chain-caption">图 3｜最强价值获取能力通常出现在供给受限、良率复杂且客户认证周期长的环节。示意重绘。</figcaption>
+  </figure>
+
+  <div class="table-scroll">
+    <table class="striped">
+      <thead><tr><th>环节</th><th>价值获取能力</th><th>主要壁垒</th><th>需要警惕</th></tr></thead>
+      <tbody>
+        <tr><td>InP 激光器、DSP</td><td>高但周期性</td><td>工艺、产能、良率、资格</td><td>扩产后价格与稀缺溢价下降</td></tr>
+        <tr><td>光引擎与先进封装</td><td>中高</td><td>光电协同、耦合、散热、自动化</td><td>新方案带来资本开支和良率压力</td></tr>
+        <tr><td>头部模块厂商</td><td>中高</td><td>客户认证、可靠性、良率、规模交付</td><td>客户集中、ASP 下降、贸易政策</td></tr>
+        <tr><td>通用结构件与低端组装</td><td>较低</td><td>规模与成本</td><td>标准化和价格竞争</td></tr>
+        <tr><td>CPO 平台</td><td>潜在很高</td><td>ASIC、封装、光学与系统协同</td><td>维修、生态和商业化节奏</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>厂商证据说明能力，也暴露周期性</h2>
+  <p><span class="tag">事实</span> Cignal AI 指出，2024 年第三季度 Coherent 在 800G 市场领先，InnoLight 在 400G 市场领先，NVIDIA/Fabrinet 是高速产品的重要来源 <a href="#ref5">[5]</a>。这说明市场并非由单一厂商或单一技术路径控制。</p>
+  <p><span class="tag">事实</span> 中际旭创 2025 年营业收入为 <span class="hl">382.40 亿元人民币</span>，同比增长 <span class="hl">60.25%</span>；归母净利润为 <span class="hl">107.97 亿元人民币</span>，同比增长 <span class="hl">108.78%</span>。合并净利率约 28.2%，但该数字不能等同为单一 800G 产品利润率 <a href="#ref7">[7]</a>。</p>
+  <div class="takeaway"><div class="takeaway-label">So what</div>中国供应链的强项集中在模块设计、封装测试、规模制造和交付；上游核心芯片、客户集中和贸易政策仍是利润与份额的约束。</div>
+</section>
+
+<!-- ═════════════ Chapter 07 ═════════════ -->
+<section class="chapter" id="risks">
+  <div class="chapter-num">07 · Competition &amp; Risks</div>
+  <h1>高景气不等于高回报，反方变量必须前置</h1>
+  <p class="lead claim">当前需求证据强，但行业回报仍取决于供给扩张、ASP、客户架构和技术替代。出货增长可以与收入减速同时发生，收入增长也可能与利润率下降同时发生。</p>
+
+  <h2>八维评价</h2>
+  <div class="table-scroll">
+    <table class="compact striped">
+      <thead><tr><th>维度</th><th>判断</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>生命周期</td><td>快速成长</td><td>800G 规模部署，1.6T 进入导入与爬坡</td></tr>
+        <tr><td>可行性</td><td>头部高、新进入者低</td><td>技术、认证、可靠性与规模交付构成复合门槛</td></tr>
+        <tr><td>规模性</td><td>百亿美元级</td><td>市场足够大，但需求高度集中于少数云客户</td></tr>
+        <tr><td>防守性</td><td>中高</td><td>认证与良率形成壁垒，标准化又会推动价格竞争</td></tr>
+        <tr><td>盈利性</td><td>明显分化</td><td>上游稀缺器件与头部模块厂商强于通用组装</td></tr>
+        <tr><td>商业价值</td><td>高</td><td>AI 网络是算力扩张的必要条件，但行业增长不等于投资回报</td></tr>
+        <tr><td>外部因素</td><td>影响强</td><td>资本开支、出口管制、汇率、关税与标准均可改变利润</td></tr>
+        <tr><td>景气度</td><td>强劲</td><td>2026 年下半年开始警惕供应恢复、降价与库存变化</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>证伪条件</h2>
+  <p>下列条件不是一般性风险提示，而是要求重新审视核心结论的触发器：</p>
+  <ol>
+    <li>主要云厂商资本开支指引下调超过 <span class="hl">15%</span>。</li>
+    <li>NVIDIA 数据中心网络收入连续两个季度环比下降。</li>
+    <li>模块出货继续增长，但行业收入停止增长，表明 ASP 下降抵消规模效应。</li>
+    <li>头部厂商毛利率连续两个季度下降超过 <span class="hl">5 个百分点</span>，同时库存上升。</li>
+    <li>供应瓶颈解除后交期明显缩短，并出现以价格换份额。</li>
+    <li>CPO 在 2028 年前规模生产，并对可插拔模块形成显著替代。</li>
+    <li>AI 网络架构提高铜连接比例，或降低单加速器对应的光模块数量。</li>
+  </ol>
+
+  <h2>尚未获得的关键数据</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>未知项</th><th>为什么重要</th><th>可用替代指标</th></tr></thead>
+      <tbody>
+        <tr><td>客户级 1.6T 订单</td><td>验证放量是否超出单纯替代</td><td>厂商产能指引、认证进展、交付周期</td></tr>
+        <tr><td>真实 ASP</td><td>决定出货增长能否转化为收入</td><td>收入与出货量的隐含单价、毛利率</td></tr>
+        <tr><td>厂商有效产能</td><td>名义扩产不等于合格产出</td><td>良率、交期、库存与资本开支</td></tr>
+        <tr><td>CPO 量产良率</td><td>决定替代的成本和时间</td><td>客户量产公告、系统部署、维修方案</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">当未知项影响市场规模、利润率或技术替代时，正确处理方式是标出缺口并设置跟踪指标，而不是用行业传闻补齐数字。</div>
+</section>
+
+<!-- ═════════════ Chapter 08 ═════════════ -->
+<section class="chapter" id="actions">
+  <div class="chapter-num">08 · Conclusions &amp; Appendix</div>
+  <h1>把研究落到可持续跟踪的变量</h1>
+  <p class="lead claim">高速光模块的中期方向仍然向上，但更有效的研究方法不是反复确认「AI 很热」，而是持续核对光连接密度、1.6T 认证、上游供给、ASP、良率和客户资本开支。</p>
+
+  <h2>核心结论</h2>
+  <ol>
+    <li>需求侧应跟踪「单位 AI 算力需要多少光连接」，不能只用 GPU 出货代替网络需求。</li>
+    <li>2026—2028 年是 800G、1.6T 与 CPO 多层级并存期，不宜用单一代际替换模型估算市场。</li>
+    <li>1.6T 认证、InP 与 DSP 供应、模块良率和客户资本开支，是比行业叙事更有效的领先指标。</li>
+    <li>中国供应链的优势在设计、封装测试、规模制造和交付；上游芯片、客户集中与贸易政策是主要约束。</li>
+    <li>基准情景给出 2026 年 90 亿美元、2028 年 134 亿美元 TAM，但需随 ASP、CPO 和连接密度变化重算。</li>
+  </ol>
+
+  <h2>转行者的认知路径</h2>
+  <div class="table-scroll">
+    <table class="striped">
+      <thead><tr><th>阶段</th><th>需要掌握</th><th>可验证的学习结果</th></tr></thead>
+      <tbody>
+        <tr><td>1 · 光通信基础</td><td>光电转换、激光器、调制、接收、损耗与链路预算</td><td>能解释模块内部从电信号到光信号的路径</td></tr>
+        <tr><td>2 · AI 集群网络</td><td>前端网络、scale-out、scale-up、交换层级与连接距离</td><td>能从拓扑估算端口和光连接数量</td></tr>
+        <tr><td>3 · 产品结构</td><td>800G/1.6T、EML、硅光、DSP、LPO 与 CPO</td><td>能比较功耗、成本、性能与可维护性</td></tr>
+        <tr><td>4 · 公司与景气</td><td>客户认证、良率、ASP、产能、库存和资本开支</td><td>能用指标判断增长来自需求还是供给紧缺</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="takeaway">
+    <div class="takeaway-label">下一次更新只做四件事</div>
+    核对云厂商资本开支；更新 NVIDIA 网络收入；追踪 1.6T 客户认证与交付；用出货、收入、毛利率和库存交叉检查 ASP 与供给变化。
+  </div>
+
+  <h2>质量审计</h2>
+  <div class="table-scroll">
+    <table class="compact">
+      <thead><tr><th>检查项</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>行业边界明确</td><td class="audit-pass">通过</td><td>纳入、排除与替代技术已列明</td></tr>
+        <tr><td>生命周期多类证据</td><td class="audit-pass">通过</td><td>标准、市场与公司证据交叉使用</td></tr>
+        <tr><td>事实、推断、假设区分</td><td class="audit-pass">通过</td><td>核心结论按三类标签表达</td></tr>
+        <tr><td>关键数字含年份、单位、口径与来源</td><td class="audit-pass">通过</td><td>市场、资本开支与公司财务均保留来源</td></tr>
+        <tr><td>市场规模可复算</td><td class="audit-pass">通过</td><td>基期、收入占比与 CAGR 已公开</td></tr>
+        <tr><td>口径冲突披露</td><td class="audit-pass">通过</td><td>Cignal AI 与 LightCounting 未做错误平均</td></tr>
+        <tr><td>无来源的高置信度结论</td><td class="audit-pass">0 项</td><td>未知订单、ASP、有效产能与良率未补写</td></tr>
+        <tr><td>反方证据与证伪条件</td><td class="audit-pass">通过</td><td>设置 7 个可跟踪触发器</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>参考资料</h2>
+  <ol class="source-list">
+    <li id="ref1">[1] IEEE 802.3df-2024，<a href="https://www.ieee802.org/3/df/" target="_blank" rel="noreferrer">800 Gb/s and 1.6 Tb/s Ethernet Task Force</a>。</li>
+    <li id="ref2">[2] IEEE P802.3dj，<a href="https://www.ieee802.org/3/dj/" target="_blank" rel="noreferrer">200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s Ethernet Task Force</a>。</li>
+    <li id="ref3">[3] NVIDIA，<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx" target="_blank" rel="noreferrer">Financial Results for First Quarter Fiscal 2027</a>。</li>
+    <li id="ref4">[4] Meta，<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx" target="_blank" rel="noreferrer">Fourth Quarter and Full Year 2025 Results</a>。</li>
+    <li id="ref5">[5] Cignal AI，<a href="https://cignal.ai/2025/01/over-20-million-400g-800g-datacom-optical-module-shipments-expected-for-2024/" target="_blank" rel="noreferrer">Over 20 Million 400G/800G Datacom Optical Module Shipments Expected for 2024</a>。</li>
+    <li id="ref6">[6] LightCounting，<a href="https://www.lightcounting.com/newsletter/en/january-2026-optics-for-ai-clusters-366" target="_blank" rel="noreferrer">January 2026: Optics for AI Clusters</a>。</li>
+    <li id="ref7">[7] 中际旭创，<a href="https://www.zj-innolight.com/public/static/ajaxuplode/uploadfile/financial/1776659833994705.pdf" target="_blank" rel="noreferrer">2025 年度报告</a>。</li>
+  </ol>
+
+  <h2>术语表</h2>
+  <p><strong>ASP</strong>：平均销售价格。出货增长不一定带来同幅度收入增长，原因之一是 ASP 下降。</p>
+  <p><strong>CPO</strong>：共封装光学，把光引擎靠近或集成到交换 ASIC 封装附近，以降低高速电连接损耗与系统功耗。</p>
+  <p><strong>LPO</strong>：线性驱动可插拔光模块，减少传统 DSP 功能以降低功耗和成本，但需要更强的系统级信号完整性控制。</p>
+  <p><strong>InP</strong>：磷化铟，常用于高速光通信激光器与相关光器件。</p>
+  <p><strong>TAM / SAM / SOM</strong>：总可服务市场、可进入市场、可获得市场。本报告测算 TAM 与条件化 SAM，不补写缺少公司前提的 SOM。</p>
+
+  <p class="small page-note">研究限制：公开资料无法完整覆盖客户级订单、实际 ASP、有效产能与 CPO 量产良率。本报告用于展示结构化行业研究方法，不构成投资建议。数据截止 2026.07.16。</p>
+</section>
+
+</body>
+</html>
