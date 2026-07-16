@@ -6,6 +6,8 @@
 
 它不是一份固定的“行业报告模板”，也不是让 AI 罗列百科知识。它的目标是帮助投资者、创业者、研究人员、战略与咨询从业者、求职转行者回答一个更实际的问题：**研究完这个行业之后，我应该如何判断和行动？**
 
+> 当前版本依据 [Matt Pocock 的 `writing-great-skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-great-skills) 完成了一轮结构重构：以流程可预测性为目标，为每个步骤增加可检查的完成标准，收敛重复规则，并强化按条件加载参考资料。
+
 ## 兼容平台
 
 | 平台 | 安装形态 | 显式调用 | 状态 |
@@ -283,7 +285,7 @@ industry-research-skill/
         └── worked-example.md
 ```
 
-- `SKILL.md`：核心工作流、使用规则和质量门槛。
+- `SKILL.md`：核心执行流程、参考资料触发条件和逐步完成标准。
 - `agents/openai.yaml`：Codex/OpenAI Skill 列表使用的展示名称、简介和默认提示词，不承载研究逻辑或运行时能力。
 - `framework.md`：生命周期驱动的行业分析框架。
 - `market-sizing.md`：TAM、SAM、SOM 测算方法。
@@ -312,6 +314,8 @@ Agent 没有联网能力或用户没有提供资料时，应明确证据缺口�
 本项目受肖璟《如何快速了解一个行业》的问题意识和方法论启发，并结合 AI Agent 的检索、核验、推理和交付特点进行了独立整理、重新表达与扩展，不包含原书正文。
 
 如果希望理解框架背后的完整论证、新能源汽车案例和作者的研究经验，建议购买并阅读正版书籍。
+
+Skill 的当前信息架构参考了 [Matt Pocock 的 `writing-great-skills`](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-great-skills)，重点应用了 Predictability、Completion Criterion、Single Source of Truth、Progressive Disclosure 和正向指令等原则。该参考用于改进 Skill 的组织与执行确定性，不改变本项目的行业研究方法来源。
 
 ## License
 
