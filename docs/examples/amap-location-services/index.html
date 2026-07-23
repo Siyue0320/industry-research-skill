@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     LONG DOCUMENT TEMPLATE · parchment design system
+     多页 A4 白皮书/技术报告/年度总结
+     结构：封面 -> 目录 -> 执行摘要 -> 正文章节 -> 附录
+     ================================================================== -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中国数字地图与位置服务行业研究｜以高德为核心案例</title>
+<meta name="author" content="research-an-industry 学习案例">
+<meta name="description" content="以高德为核心案例，研究中国数字地图与位置服务行业的边界、生命周期、商业模式、竞争、监管与 AI Agent 机会。">
+<meta name="keywords" content="高德地图,数字地图,位置服务,LBS,本地生活,AI Agent,行业研究">
+<meta name="generator" content="Kami">
+<style>
+  /* Regular weight */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("../fonts/TsangerJinKai02-W04.ttf") format("truetype"),
+       url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W04.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  /* Bold weight - W05 for all bold variants */
+  @font-face {
+    font-family: "TsangerJinKai02";
+    src: url("../fonts/TsangerJinKai02-W05.ttf") format("truetype"),
+       url("https://cdn.jsdelivr.net/gh/tw93/Kami@main/assets/fonts/TsangerJinKai02-W05.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm 22mm 22mm 22mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 8pt;
+      color: #6b6a64;
+    }
+
+    @bottom-center {
+      content: counter(page) "  ·  中国数字地图与位置服务行业研究";
+      font-family: "TsangerJinKai02", "Source Han Serif SC",
+                   "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f5f4ed;
+    --ivory:     #faf9f5;
+    --near-black:#141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #504e49;
+    --stone:     #6b6a64;
+    --brand:     #1B365D;
+    --border:    #e8e6dc;
+    --border-soft:#e5e3d8;
+    --tag-bg:    #E4ECF5;
+    --serif: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: var(--serif);
+
+    --rhythm-module:  14pt;
+    --rhythm-section: 18pt;
+  }
+
+  html, body { background: var(--parchment); }
+
+  @media screen {
+    body { max-width: 210mm; margin: 0 auto; padding: 20mm 22mm 22mm 22mm; }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    letter-spacing: 0.3pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .sans {
+    font-family: var(--sans);
+  }
+
+  /* ========== COVER ========== */
+  .cover {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40mm 0 0 0;
+    break-after: page;
+  }
+  .cover-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8pt;
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1.5pt;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 18pt;
+  }
+  .cover-eyebrow::before {
+    content: "";
+    width: 9pt;
+    height: 1.5pt;
+    border-radius: 0.75pt;
+    background: var(--brand);
+    flex-shrink: 0;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.15;
+    letter-spacing: 0.3pt;
+    margin-bottom: 16pt;
+  }
+  .cover-sub {
+    font-family: var(--sans);
+    font-size: 14pt;
+    color: var(--olive);
+    line-height: 1.5;
+    max-width: 85%;
+    margin-bottom: 30pt;
+  }
+  .cover-meta {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--stone);
+    line-height: 1.5;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-weight: 500;
+  }
+
+  /* ========== TOC（目录）========== */
+  .toc { break-after: page; }
+  .toc h2 {
+    font-size: 22pt;
+    font-weight: 500;
+    margin-bottom: var(--rhythm-module);
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6pt 0;
+    border-bottom: 0.3pt dotted var(--border);
+    font-size: 11pt;
+  }
+  .toc-item:last-of-type { border-bottom: none; }
+  .toc-num {
+    color: var(--brand);
+    font-weight: 500;
+    min-width: 30pt;
+  }
+  .toc-title {
+    flex: 1;
+    color: var(--near-black);
+    padding-left: 6pt;
+  }
+  .toc-page {
+    color: var(--stone);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========== HEADINGS ========== */
+  h1 {
+    font-size: 22pt;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 10pt 0;
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+    color: var(--near-black);
+    break-after: avoid;
+  }
+
+  h2 {
+    font-size: 16pt;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 24pt 0 8pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+    string-set: section-title content();
+  }
+
+  h3 {
+    font-size: 13pt;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 18pt 0 6pt 0;
+    color: var(--dark-warm);
+    break-after: avoid;
+  }
+
+  .chapter-num {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    margin-bottom: 6pt;
+  }
+
+  /* ========== PARAGRAPHS ========== */
+  p {
+    margin: 0 0 10pt 0;
+    line-height: 1.55;
+    color: var(--near-black);
+    widows: 2;
+    orphans: 2;
+  }
+
+  .lead {
+    font-size: 12pt;
+    line-height: 1.55;
+    color: var(--dark-warm);
+    margin-bottom: var(--rhythm-module);
+  }
+
+  .hl { color: var(--brand); font-weight: 500; }
+  strong { font-weight: 500; }
+
+  /* ========== LISTS ========== */
+  ul, ol {
+    margin: 6pt 0 10pt 0;
+    padding-left: 20pt;
+    line-height: 1.55;
+  }
+  ul li::marker { color: var(--brand); }
+  ol li::marker { color: var(--brand); font-weight: 500; }
+
+  /* ========== QUOTE ========== */
+  blockquote, .quote {
+    border-left: 2pt solid var(--brand);
+    margin: 12pt 0;
+    padding: 4pt 0 4pt 16pt;
+    color: var(--olive);
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  blockquote .cite, .quote .cite {
+    display: block;
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 4pt;
+  }
+
+  /* ========== CODE ========== */
+  /* Mono first for English glyphs, then CJK fallback so Chinese comments
+     inside code/pre render correctly. A mono-only chain causes missing
+     glyphs rendered as "?" or missing-glyph boxes in WeasyPrint when the system lacks
+     a mono font with CJK coverage. */
+  code {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    background: var(--ivory);
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+    color: var(--dark-warm);
+  }
+  pre {
+    font-family: "JetBrains Mono", "SF Mono", Consolas,
+                 "TsangerJinKai02", "Source Han Serif SC",
+                 "Noto Serif CJK SC", "Songti SC", monospace;
+    font-size: 9pt;
+    line-height: 1.5;
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 10pt 0;
+    white-space: pre-wrap;
+    color: var(--near-black);
+    break-inside: avoid;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+
+  /* ========== TABLE (kami-table) ========== */
+  table, .kami-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 12pt 0;
+    break-inside: avoid;
+  }
+  table th, .kami-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--dark-warm);
+    padding: 6pt 8pt;
+    border-bottom: 1pt solid var(--border);
+    background: transparent;
+  }
+  table td, .kami-table td {
+    padding: 5pt 8pt;
+    border-bottom: 0.3pt solid var(--border-soft);
+    vertical-align: top;
+  }
+  table.compact th, .kami-table.compact th { padding: 3pt 6pt; font-size: 8pt; }
+  table.compact td, .kami-table.compact td { padding: 2pt 6pt; font-size: 8pt; line-height: 1.4; }
+  table.financial td:not(:first-child), .kami-table.financial td:not(:first-child) {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  table.financial th:not(:first-child), .kami-table.financial th:not(:first-child) { text-align: right; }
+  table.striped tbody tr:nth-child(even) td, .kami-table.striped tbody tr:nth-child(even) td {
+    background: var(--ivory);
+  }
+  table .total td, .kami-table .total td {
+    font-weight: 500; border-top: 1pt solid var(--brand); border-bottom: none; color: var(--near-black);
+  }
+
+  /* ========== CALLOUT ========== */
+  .callout {
+    background: var(--ivory);
+    border-left: 2pt solid var(--brand);
+    padding: 10pt 14pt;
+    border-radius: 3pt;
+    margin: 12pt 0;
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  .callout blockquote,
+  .callout .quote {
+    border-left: none;
+    padding-left: 0;
+    margin: 6pt 0;
+    color: var(--olive);
+  }
+  .callout blockquote:first-child,
+  .callout .quote:first-child { margin-top: 0; }
+  .callout blockquote:last-child,
+  .callout .quote:last-child  { margin-bottom: 0; }
+
+  .takeaway {
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .takeaway-label {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    margin-bottom: 4pt;
+  }
+
+  /* ========== TAG ========== */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-family: var(--sans);
+    font-size: 9pt;
+    font-weight: 500;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    margin-right: 4pt;
+  }
+
+  /* ========== FIGURE ========== */
+  figure {
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  figure img {
+    max-width: 100%;
+    border-radius: 4pt;
+  }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 6pt;
+    text-align: center;
+  }
+
+  /* ========== EXECUTIVE SUMMARY ========== */
+  .exec-summary {
+    background: var(--ivory);
+    border-left: 1.4pt solid var(--brand);
+    border-radius: 6pt;
+    padding: 16pt 20pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .exec-summary h2 {
+    margin-top: 0;
+    font-size: 13pt;
+  }
+
+  /* ========== CHAPTER BREAK ========== */
+  .chapter { break-before: page; }
+
+  .source-list { padding-left: 18pt; }
+  .source-list li { margin: 5pt 0; }
+  .source-list a, .chapter a { color: var(--brand); overflow-wrap: anywhere; text-decoration: none; }
+  .muted { color: var(--stone); font-size: 9.5pt; }
+  .fact { color: #1b365d; }
+  .inference { color: #5b5135; }
+  .hypothesis { color: #6a3f4f; }
+  .unknown { color: #6b6a64; }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8pt; margin: 12pt 0; }
+  .metric-card { background: var(--ivory); border-top: 2pt solid var(--brand); border-radius: 4pt; padding: 10pt 12pt; break-inside: avoid; }
+  .metric-value { font-size: 18pt; color: var(--brand); font-weight: 500; }
+  .metric-label { font-size: 9pt; color: var(--stone); margin-top: 2pt; }
+  .status { display: inline-block; padding: 2pt 7pt; border-radius: 3pt; background: var(--tag-bg); color: var(--brand); font-size: 9pt; }
+  @media screen and (max-width: 720px) {
+    body { padding: 12mm 6mm 16mm 6mm; font-size: 10pt; }
+    .cover { min-height: 210mm; padding-top: 24mm; }
+    .cover-title { font-size: 23pt; }
+    .cover-sub { font-size: 12pt; max-width: 100%; }
+    .metric-grid { grid-template-columns: 1fr; }
+    table { display: block; overflow-x: auto; }
+    .toc-page { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="cover-eyebrow">行业研究 · 学习案例</div>
+    <div class="cover-title">中国数字地图<br>与位置服务行业</div>
+    <div class="cover-sub">以高德为核心案例：从地图导航、开放平台到本地生活与 AI Agent，建立一套可复用的行业认知框架。</div>
+  </div>
+  <div class="cover-meta">
+    <strong>research-an-industry × Kami</strong><br>
+    标准研究版 · 2026.07.23<br>
+    证据截至 2026 年 7 月 23 日 · 仅用于学习，不构成投资建议
+  </div>
+</section>
+
+<section class="toc">
+  <h2>目录</h2>
+  <div class="toc-item"><span class="toc-num">01</span><span class="toc-title">执行摘要：先说结论</span><span class="toc-page">03</span></div>
+  <div class="toc-item"><span class="toc-num">02</span><span class="toc-title">边界与学习问题：高德不是一个行业</span><span class="toc-page">05</span></div>
+  <div class="toc-item"><span class="toc-num">03</span><span class="toc-title">研究方法：生命周期、假设树与证据账本</span><span class="toc-page">07</span></div>
+  <div class="toc-item"><span class="toc-num">04</span><span class="toc-title">产业结构：从空间数据到现实世界服务</span><span class="toc-page">10</span></div>
+  <div class="toc-item"><span class="toc-num">05</span><span class="toc-title">高德商业模式：入口、平台与交易</span><span class="toc-page">13</span></div>
+  <div class="toc-item"><span class="toc-num">06</span><span class="toc-title">市场规模：为什么不直接写一个 TAM</span><span class="toc-page">16</span></div>
+  <div class="toc-item"><span class="toc-num">07</span><span class="toc-title">竞争格局：地图、车载、本地生活与 Agent</span><span class="toc-page">19</span></div>
+  <div class="toc-item"><span class="toc-num">08</span><span class="toc-title">护城河与盈利机制：优势能否变现</span><span class="toc-page">22</span></div>
+  <div class="toc-item"><span class="toc-num">09</span><span class="toc-title">AI Agent：从 App 入口到位置能力层</span><span class="toc-page">25</span></div>
+  <div class="toc-item"><span class="toc-num">10</span><span class="toc-title">反方证据、未知项与证伪条件</span><span class="toc-page">28</span></div>
+  <div class="toc-item"><span class="toc-num">11</span><span class="toc-title">学习者行动：四周跟踪路径</span><span class="toc-page">31</span></div>
+  <div class="toc-item"><span class="toc-num">12</span><span class="toc-title">质量审计与最终判断</span><span class="toc-page">33</span></div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">01 · Executive Summary</div>
+  <h1>执行摘要：先说结论</h1>
+  <p class="lead">如果把问题写成“高德地图行业有多大”，研究很快会滑向口径混乱。更稳妥的问法是：<span class="hl">中国数字地图与位置服务行业如何创造、交付并捕获空间信息价值？</span>高德是这个行业里最适合观察“用户入口—数据反馈—开放平台—现实世界交易—AI 能力层”连续演化的案例，但它不是行业本身。</p>
+
+  <div class="metric-grid">
+    <div class="metric-card"><div class="metric-value">3.6 亿+</div><div class="metric-label">2025 年国庆单日峰值 DAU；节假日峰值口径<a href="#src-1">[1]</a></div></div>
+    <div class="metric-card"><div class="metric-value">约 1.7 亿</div><div class="metric-label">阿里官方披露的高德常态 DAU；与峰值不可混用<a href="#src-2">[2]</a></div></div>
+    <div class="metric-card"><div class="metric-value">约 2 亿</div><div class="metric-label">高德 POI 规模的官方表述<a href="#src-2">[2]</a></div></div>
+    <div class="metric-card"><div class="metric-value">8.73 亿</div><div class="metric-label">QuestMobile 2025 春季报告列示的高德 MAU<a href="#src-3">[3]</a></div></div>
+    <div class="metric-card"><div class="metric-value">1.33 万亿元</div><div class="metric-label">2025 年北斗时空产业总体产值；不是高德 TAM<a href="#src-4">[4]</a></div></div>
+    <div class="metric-card"><div class="metric-value">4165 亿元</div><div class="metric-label">同一白皮书定义的核心产值；口径与总产值不同<a href="#src-4">[4]</a></div></div>
+  </div>
+
+  <h2>四个核心判断</h2>
+  <ul>
+    <li><span class="fact">事实：</span>高德覆盖消费地图导航、实时交通、POI、本地服务入口、聚合出行、车载地图与地图开放平台；阿里年报还提到其为阿里电商、菜鸟和支付宝提供位置能力<a href="#src-1">[1]</a>。</li>
+    <li><span class="inference">推断：</span>高德的复合壁垒来自数据更新、实时路况、算法、测绘资质、用户习惯与阿里生态协同；这些能力能守住导航，但不会自动带来本地生活交易壁垒。</li>
+    <li><span class="hypothesis">假设：</span>未来 3—5 年，位置能力会成为 AI Agent 处理“去哪里、怎么去、何时去、到了做什么”的基础工具；高德的关键战略问题是掌握用户关系，还是退到后台 API。</li>
+    <li><span class="unknown">未知：</span>高德独立收入、利润、广告/B2B/车载/本地生活收入结构、商户 GMV、抽佣率与 AI Agent 调用量均未被阿里单独披露。</li>
+  </ul>
+
+  <div class="exec-summary">
+    <h2>研究结论</h2>
+    <p><span class="status">有条件通过</span> 高德是成熟导航业务、结构性增长的 B2B/车载业务、仍在验证的本地生活业务和导入期 AI Agent 位置能力的组合体。学习者不应只看用户规模，而应追踪“使用信号能否变成付费、复购与可持续利润”。</p>
+  </div>
+
+  <div class="takeaway"><div class="takeaway-label">本文档回答的问题</div><p>1）这个行业的边界在哪里？ 2）高德如何把空间数据变成商业价值？ 3）哪些指标能证明或证伪“地图正在成为现实世界与 AI Agent 的基础设施”？</p></div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">02 · Scope & Questions</div>
+  <h1>边界与学习问题：高德不是一个行业</h1>
+  <p class="lead">转行学习最容易犯的错误，是把一个知名公司名称当成行业名称。先把“高德”拆成业务层，再决定哪些层值得研究，报告才不会变成公司百科。</p>
+
+  <h2>研究对象</h2>
+  <p>本文研究的是<strong>中国数字地图与位置服务行业</strong>：以空间数据、地图引擎、定位导航和位置 API/SDK 为基础，向消费者、开发者、车企、商户和其他平台交付“知道在哪里、如何到达、附近有什么、下一步做什么”的服务。高德作为核心案例，用于观察行业价值链与商业化边界。</p>
+
+  <table><thead><tr><th>纳入研究</th><th>邻接观察</th><th>暂不纳入</th></tr></thead><tbody>
+    <tr><td>消费地图导航、实时交通、POI、位置搜索、路线规划、开放平台 API/SDK、车载导航、聚合出行、本地生活发现与交易、AI Agent 位置工具</td><td>高精地图、ADAS、自动驾驶、北斗时空产业；只讨论它们如何影响数字地图，不把硬件市场并入</td><td>测绘硬件、遥感设备、军事地图、纯网约车平台、纯团购平台、与位置无关的阿里业务</td></tr>
+  </tbody></table>
+
+  <h2>四层边界</h2>
+  <ol>
+    <li><strong>产品层：</strong>地图 App、车机、开放平台、MCP/Agent 工具。</li>
+    <li><strong>能力层：</strong>空间数据库、定位、路网、实时流量、搜索与推荐、地图渲染。</li>
+    <li><strong>商业层：</strong>API/SDK 收费、车载授权、广告/商家推广、聚合出行与本地生活交易。</li>
+    <li><strong>制度层：</strong>测绘资质、地图内容审核、个人信息保护、数据安全与跨境限制。</li>
+  </ol>
+
+  <div class="callout"><span class="fact">事实：</span>互联网地图服务与导航电子地图制作属于受监管的测绘相关业务，行踪轨迹属于敏感个人信息<a href="#src-10">[10]</a><a href="#src-11">[11]</a><a href="#src-12">[12]</a>。<br><span class="inference">推断：</span>这使行业的壁垒不只是算法和流量，也包括资质、合规流程与数据治理能力。</div>
+
+  <h2>学习者的决策问题</h2>
+  <ul>
+    <li>我能否用一张图解释“数据—算法—入口—服务—交易”的关系？</li>
+    <li>高德的导航优势是否能外溢到本地生活和车载服务？外溢需要哪些中间条件？</li>
+    <li>当 AI 助手成为入口时，高德是获得新分发，还是被压低为底层能力供应商？</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">03 · Method</div>
+  <h1>研究方法：生命周期、假设树与证据账本</h1>
+  <p class="lead">本案例严格区分事实、推断、假设和未知，不把模型记忆当实时事实，也不为缺失的收入或市场份额补写数字。</p>
+
+  <h2>先分层，再判断生命周期</h2>
+  <table><thead><tr><th>业务层</th><th>生命周期判断</th><th>判断依据</th><th>置信度</th></tr></thead><tbody>
+    <tr><td>消费导航</td><td>成熟期</td><td>高频刚需、用户规模大、产品范式稳定；竞争转向体验与数据质量</td><td>高</td></tr>
+    <tr><td>B2B 开放平台与车载</td><td>成熟期中的结构性增长</td><td>API/SDK 按量收费，车企与开发者仍有接入需求；但独立收入未披露</td><td>中高</td></tr>
+    <tr><td>本地生活商业化</td><td>成长/验证期</td><td>扫街榜等产品将导航、到店和商家发现连接起来，但留存、复购和 GMV 未公开</td><td>中</td></tr>
+    <tr><td>AI Agent 空间服务</td><td>导入期</td><td>高德与百度均提供 MCP 等调用入口，使用与付费规模尚待验证</td><td>中</td></tr>
+  </tbody></table>
+
+  <h2>假设树</h2>
+  <pre><code>主假设 H0：位置能力会成为现实世界服务与 AI Agent 的基础设施
+├── H1：高频导航产生持续、可更新的空间数据反馈       [事实 + 推断]
+├── H2：数据反馈可以转化为开发者、车企和商家付费     [部分事实，收入结构未知]
+├── H3：到店/交易信号能形成比导航更高的商业价值       [待验证]
+└── H4：AI Agent 调用会扩大位置服务的分发入口         [早期事实，规模待验证]</code></pre>
+
+  <h2>证据账本示例</h2>
+  <table><thead><tr><th>结论</th><th>标签</th><th>证据</th><th>不能推出什么</th></tr></thead><tbody>
+    <tr><td>高德 2025 国庆峰值 DAU 超过 3.6 亿</td><td><span class="tag">事实</span></td><td>阿里 FY2026 年报，节假日峰值口径<a href="#src-1">[1]</a></td><td>不能推出全年平均 DAU、收入或利润</td></tr>
+    <tr><td>高德可把真实导航和到店信号用于商家发现</td><td><span class="tag">事实</span></td><td>扫街榜官方介绍，覆盖 300+ 城市、160+ 万商户<a href="#src-2">[2]</a></td><td>不能推出稳定 GMV、抽佣率和长期留存</td></tr>
+    <tr><td>高德拥有复合数据与合规壁垒</td><td><span class="tag">推断</span></td><td>产品覆盖、测绘监管、开放平台和用户规模的组合证据<a href="#src-1">[1]</a><a href="#src-5">[5]</a><a href="#src-10">[10]</a><a href="#src-11">[11]</a></td><td>不能推出竞争者无法复制</td></tr>
+    <tr><td>AI Agent 会把高德推向基础设施层</td><td><span class="tag">假设</span></td><td>高德 MCP 与百度 MCP 均已提供调用能力<a href="#src-6">[6]</a><a href="#src-9">[9]</a></td><td>不能推出高德掌握未来入口</td></tr>
+  </tbody></table>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">04 · Industry Structure</div>
+  <h1>产业结构：从空间数据到现实世界服务</h1>
+  <p class="lead">地图行业不是一张静态地图，而是一条持续更新的空间信息供应链。位置服务的价值，来自把“坐标”变成可行动的决策。</p>
+
+  <h2>七层价值链</h2>
+  <table><thead><tr><th>层级</th><th>核心能力</th><th>典型交付</th><th>主要约束</th></tr></thead><tbody>
+    <tr><td>1. 采集与测绘</td><td>道路、POI、地址、轨迹、遥感与众包数据</td><td>基础地图数据</td><td>资质、审核、数据安全</td></tr>
+    <tr><td>2. 空间数据库</td><td>路网、拓扑、地理编码、时空索引</td><td>可检索的世界模型</td><td>更新频率与准确性</td></tr>
+    <tr><td>3. 定位与感知</td><td>GNSS、手机/车机传感器、实时交通</td><td>当前位置与拥堵状态</td><td>遮挡、漂移、隐私</td></tr>
+    <tr><td>4. 算法与引擎</td><td>路线规划、ETA、搜索、推荐、渲染</td><td>“怎么去、多久到”</td><td>复杂场景泛化</td></tr>
+    <tr><td>5. 用户入口</td><td>App、车机、Web、API、MCP</td><td>触达消费者与 Agent</td><td>入口迁移与平台分成</td></tr>
+    <tr><td>6. 现实世界服务</td><td>出行、到店、商家发现、物流</td><td>行动与交易</td><td>供给密度、履约、竞争</td></tr>
+    <tr><td>7. 变现与治理</td><td>API 收费、广告、授权、交易服务</td><td>收入与生态规则</td><td>披露缺口、监管、用户信任</td></tr>
+  </tbody></table>
+
+  <h2>需求驱动</h2>
+  <ul>
+    <li><strong>移动出行：</strong>汽车保有量、复杂路网、实时拥堵使导航成为高频基础服务。</li>
+    <li><strong>产业数字化：</strong>物流、零售、车队和企业应用需要地址解析、路线、围栏和空间分析。</li>
+    <li><strong>车载智能化：</strong>车机从“显示地图”转向“理解环境并协助决策”，地图服务进入座舱操作系统竞争。</li>
+    <li><strong>AI Agent：</strong>自然语言任务最终需要地理约束、时间约束、路线约束和可执行的地点结果。</li>
+  </ul>
+  <div class="callout"><span class="inference">关键推断：</span>行业价值会从“提供一张地图”转向“提供一个可被人、车和 Agent 调用的现实世界状态接口”。但这条价值链越靠近交易，越需要供给、履约和商户运营能力；地图数据本身不足以替代本地生活平台。</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">05 · Amap Business Model</div>
+  <h1>高德商业模式：入口、平台与交易</h1>
+  <p class="lead">高德的公开资料能证明“覆盖了什么”和“正在尝试什么”，但不能证明每条业务线赚了多少钱。报告把商业模式拆成价值交换，而不是编造收入结构。</p>
+
+  <h2>参与者与付费方</h2>
+  <table><thead><tr><th>参与者</th><th>获得的价值</th><th>可能的付费方式</th><th>披露状态</th></tr></thead><tbody>
+    <tr><td>消费者与司机</td><td>路线、实时交通、地点发现、出行入口</td><td>通常不直接付费；贡献行为反馈</td><td>产品事实；用户价值高，单用户收入未知</td></tr>
+    <tr><td>开发者与企业客户</td><td>地图、搜索、路线、定位 API/SDK</td><td>按调用量、套餐或企业合同</td><td>开放平台定价页可验证按量收费<a href="#src-5">[5]</a></td></tr>
+    <tr><td>车企与售后市场</td><td>地图数据、导航软件、实时交通与座舱服务</td><td>授权、项目服务或长期合同</td><td>年报确认服务范围；金额与份额未知<a href="#src-1">[1]</a></td></tr>
+    <tr><td>商户与广告主</td><td>曝光、到店、商家发现和经营信号</td><td>广告、推广、交易服务费</td><td>业务方向可见；收入结构与抽佣率未知</td></tr>
+    <tr><td>阿里生态应用</td><td>电商、物流、支付等位置能力</td><td>内部协同价值或结算机制</td><td>年报确认被使用；内部结算未知<a href="#src-1">[1]</a></td></tr>
+  </tbody></table>
+
+  <h2>公开价格能说明什么</h2>
+  <p>高德开放平台企业 API/SDK 定价页展示了不同接口约每万次 3—30 元的按量价格，并存在企业认证后的免费配额<a href="#src-5">[5]</a>。这足以证明“B2B 位置能力具有可计量收费模式”，但不能用公开单价乘以想象中的调用量估算高德总收入：免费调用、折扣、合同价、接口结构和实际付费开发者比例都未知。</p>
+
+  <h2>扫街榜：从导航信号走向商户发现</h2>
+  <p>2025 年 9 月推出的高德扫街榜首批覆盖 300 多个城市、160 多万家线下商户，强调使用真实导航、到店等行为信号帮助用户发现商家<a href="#src-2">[2]</a>。这是一个清晰的<strong>产品假设</strong>：真实行为比单纯评价更能反映到店热度。</p>
+  <div class="callout"><span class="hypothesis">尚待验证：</span>扫街榜能否带来商家付费、稳定复购和可持续利润？需要继续追踪商家留存、到店转化、用户复访、补贴依赖与竞争平台反应，而不是把覆盖商户数当作 GMV。</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">06 · Market Sizing</div>
+  <h1>市场规模：为什么不直接写一个 TAM</h1>
+  <p class="lead">市场规模必须先定义“卖什么、卖给谁、在哪个口径下计算”。把广义北斗产业产值直接当作高德地图 App 的 TAM，会制造虚假的精确感。</p>
+
+  <h2>可用的广义环境锚点</h2>
+  <table><thead><tr><th>指标</th><th>数值</th><th>口径</th><th>本报告如何使用</th></tr></thead><tbody>
+    <tr><td>2024 卫星导航与位置服务产业总体产值</td><td>约 5758 亿元</td><td>旧口径，含芯片、终端、系统和运营服务<a href="#src-13">[13]</a></td><td>历史环境参照，不与新口径直接算增长</td></tr>
+    <tr><td>2025 北斗时空产业总体产值</td><td>约 1.33 万亿元</td><td>新口径，范围扩展；核心产值约 4165 亿元<a href="#src-4">[4]</a></td><td>广义行业环境锚点，不是高德 SAM/TAM</td></tr>
+    <tr><td>高德开放平台接口价格</td><td>约 3—30 元/万次</td><td>公开价，接口与客户条件不同<a href="#src-5">[5]</a></td><td>证明存在按量付费，不用于倒推总收入</td></tr>
+  </tbody></table>
+
+  <div class="callout"><strong>口径警报：</strong>2026 年白皮书将“卫星导航与位置服务”扩展为“北斗时空产业”。1.33 万亿元与 5758 亿元不是同一统计边界，不能直接得出“增长 131%”，也不能把其中所有芯片、终端和系统收入都归给数字地图。</div>
+
+  <h2>为什么高德 SAM/SOM 暂不可可靠计算</h2>
+  <ul>
+    <li>阿里 FY2026 年报把高德与盒马、菜鸟、阿里健康、千问、游戏、钉钉等合并在 “All others” 中，未单独披露高德收入与利润<a href="#src-1">[1]</a>。</li>
+    <li>高德广告、B2B、车载、聚合出行、本地生活的收入结构、合同额、抽佣率和商户 GMV 未公开。</li>
+    <li>免费配额、内部协同和合同价使“公开 API 单价 × 调用量”不等于商业收入。</li>
+  </ul>
+
+  <h2>用代理指标替代伪精确 TAM</h2>
+  <table><thead><tr><th>价值环节</th><th>建议跟踪指标</th><th>验证的问题</th></tr></thead><tbody>
+    <tr><td>消费入口</td><td>常态 DAU、留存、导航频次、搜索成功率</td><td>用户是否持续使用，而非只在节假日峰值活跃</td></tr>
+    <tr><td>B2B/API</td><td>付费开发者数、调用量、付费转化、续约率</td><td>开放能力是否形成可重复收入</td></tr>
+    <tr><td>车载</td><td>装车量、活跃车机、车企续约、服务渗透</td><td>高德是否保有车载入口议价力</td></tr>
+    <tr><td>本地生活</td><td>到店转化、商家留存、复访、补贴依赖</td><td>扫街榜是否超越一次性流量活动</td></tr>
+    <tr><td>Agent</td><td>调用量、任务完成率、付费客户、工具复用</td><td>位置能力是否成为 Agent 的刚需工具</td></tr>
+  </tbody></table>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">07 · Competition</div>
+  <h1>竞争格局：地图、车载、本地生活与 Agent</h1>
+  <p class="lead">竞争不是“高德 vs 百度”这一条线，而是四个入口同时争夺：手机地图、车机、现实世界交易和 AI Agent 工具层。</p>
+
+  <table><thead><tr><th>竞争者/邻接者</th><th>直接重叠</th><th>相对优势</th><th>对高德的压力</th></tr></thead><tbody>
+    <tr><td>百度地图 / 百度智能云地图开放平台</td><td>搜索、路线、开放平台、车载、MCP</td><td>搜索与 AI 技术栈、企业服务协同</td><td>证明 AI 位置服务不是高德独占<a href="#src-7">[7]</a><a href="#src-8">[8]</a><a href="#src-9">[9]</a></td></tr>
+    <tr><td>美团</td><td>商家发现、到店、评价、交易与履约</td><td>供给密度、交易闭环、商户运营</td><td>高德进入本地生活要面对成熟平台；美团 2025 核心本地商业收入约 2608 亿元，但经营亏损约 69 亿元，说明竞争投入激烈<a href="#src-14">[14]</a></td></tr>
+    <tr><td>车企自研 / 座舱平台</td><td>车机地图、导航、语音助手、路线服务</td><td>掌握硬件、用户界面和车辆数据</td><td>可能压缩第三方地图服务议价力</td></tr>
+    <tr><td>通用 AI Agent / 超级入口</td><td>自然语言搜索、规划、工具调用</td><td>掌握会话入口和任务编排</td><td>可能把高德降为后台能力，也可能带来新分发</td></tr>
+  </tbody></table>
+
+  <h2>竞争边界的三个判断</h2>
+  <ol>
+    <li><strong>数据质量竞争：</strong>路线和地点是否准确、及时、可解释。</li>
+    <li><strong>入口竞争：</strong>用户是在地图 App、车机、支付/电商，还是 Agent 对话框里发起任务。</li>
+    <li><strong>履约竞争：</strong>当“去哪里”变成“买什么、预约什么、到店后完成什么”，地图平台是否拥有供给和履约能力。</li>
+  </ol>
+  <div class="callout"><span class="inference">推断：</span>高德最强的防守区是“空间状态 + 导航决策”；最需要证明的是“导航行为能否稳定转化为商户交易”和“Agent 调用能否转化为平台议价权”。</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">08 · Moat & Economics</div>
+  <h1>护城河与盈利机制：优势能否变现</h1>
+  <p class="lead">护城河不是“数据多”三个字，而是数据、算法、资质、入口和反馈形成的复合系统；盈利也不是“用户多”三个字，而是价值链上是否有可持续的付费方。</p>
+
+  <h2>复合护城河</h2>
+  <table><thead><tr><th>壁垒</th><th>为什么有价值</th><th>边界与反方证据</th></tr></thead><tbody>
+    <tr><td>空间数据与实时反馈</td><td>高频导航、路况和 POI 更新形成数据闭环</td><td>数据规模不保证每个城市、每个时段都更准确</td></tr>
+    <tr><td>算法与产品习惯</td><td>路线规划、ETA、搜索和交互降低迁移成本</td><td>核心功能可能被竞品追平，入口可以被车机或 Agent 改写</td></tr>
+    <tr><td>测绘资质与合规流程</td><td>提高进入门槛并约束数据治理</td><td>合规是必要条件，不是独占的商业化证明</td></tr>
+    <tr><td>生态协同</td><td>阿里电商、菜鸟、支付宝等可复用位置能力<a href="#src-1">[1]</a></td><td>内部协同价值未必转化为高德单体收入</td></tr>
+    <tr><td>开发者与车企接入</td><td>API/SDK 和车载服务扩大分发</td><td>百度、车企自研和云厂商都可争夺同一层</td></tr>
+  </tbody></table>
+
+  <h2>盈利机制的可验证链条</h2>
+  <ol>
+    <li>高频用户产生位置、导航和到店行为信号。</li>
+    <li>信号提高搜索、路线、商家排序和广告的相关性。</li>
+    <li>相关性帮助开发者、车企、广告主或商家降低获客与服务成本。</li>
+    <li>付费方为 API、授权、推广或交易服务付费。</li>
+    <li>收入反过来支持数据更新、算法和生态运营。</li>
+  </ol>
+  <p>公开资料能验证第 1、2 和部分第 4 步，但第 3、5 步缺少高德独立财务和客户指标。因此，<span class="fact">高德在截至 2024 年 12 月 31 日的季度实现盈利</span>只能说明某一季度达到盈利，不等于全年持续盈利或各业务线都已证明商业模式<a href="#src-15">[15]</a>。</p>
+
+  <div class="takeaway"><div class="takeaway-label">学习提示</div>每次看到“用户规模很大，所以商业化空间很大”时，补问三句：谁付钱？为什么现在付？付费是否能在下一季度重复？</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">09 · AI Agent</div>
+  <h1>AI Agent：从 App 入口到位置能力层</h1>
+  <p class="lead">高德 2025 年推出 MCP Server，开放地图、搜索、路线等可被 Agent 调用的能力；百度也有类似 MCP 入口<a href="#src-6">[6]</a><a href="#src-9">[9]</a>。这标志着位置服务从“用户打开 App”走向“工具被 Agent 编排”，但还不是规模化商业成功的证明。</p>
+
+  <h2>三种未来角色</h2>
+  <table><thead><tr><th>情景</th><th>高德角色</th><th>价值来源</th><th>需要看到的证据</th></tr></thead><tbody>
+    <tr><td>A：底层能力供应商</td><td>地图、搜索、路线、地理编码 API</td><td>调用量、合同和 SLA</td><td>付费调用增长、续约率、客户集中度</td></tr>
+    <tr><td>B：现实世界任务入口</td><td>用户从“想去哪里”一路完成发现、出行和到店</td><td>广告、商家服务、交易服务</td><td>到店转化、商户留存、复购与非补贴收入</td></tr>
+    <tr><td>C：阿里生态空间操作层</td><td>连接电商、物流、支付、车和本地服务</td><td>协同效率与生态结算</td><td>跨业务调用、内部结算与外部客户并行增长</td></tr>
+  </tbody></table>
+
+  <h2>AI Agent 假设的证伪路径</h2>
+  <ul>
+    <li>如果 Agent 调用主要停留在演示和免费额度，且没有付费客户，基础设施假设尚未成立。</li>
+    <li>如果用户只在对话框得到一个地点链接，后续路线、预约、履约都离开高德，入口价值可能被上游 Agent 捕获。</li>
+    <li>如果车企和超级入口选择自建空间模型，第三方地图的议价力会下降。</li>
+  </ul>
+  <div class="callout"><span class="hypothesis">核心假设 H4：</span>“位置工具调用量增长”只有在与任务完成率、复用率和付费转化同时增长时，才足以支持“高德成为 Agent 基础设施”的判断。</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">10 · Falsification</div>
+  <h1>反方证据、未知项与证伪条件</h1>
+  <p class="lead">一份学习报告的价值，不在于把结论写得确定，而在于提前写出什么情况出现时应当修正结论。</p>
+
+  <h2>关键未知项</h2>
+  <table><thead><tr><th>未知项</th><th>为什么重要</th><th>下一步如何验证</th></tr></thead><tbody>
+    <tr><td>高德独立收入与利润</td><td>无法判断用户规模与商业化是否匹配</td><td>持续阅读阿里年报、业绩会与监管披露</td></tr>
+    <tr><td>广告、B2B、车载、本地生活收入结构</td><td>无法判断增长来自哪条价值链</td><td>寻找业务拆分、客户案例和合同信号</td></tr>
+    <tr><td>扫街榜商户留存、复购和 GMV</td><td>覆盖不等于商业闭环</td><td>追踪商家访谈、产品规则和补贴变化</td></tr>
+    <tr><td>车载装机与续约</td><td>决定高德能否守住车机入口</td><td>追踪车企发布、车机装机和合作续期</td></tr>
+    <tr><td>API 付费开发者占比</td><td>决定开放平台收入质量</td><td>关注平台公告、客户案例和价格调整</td></tr>
+    <tr><td>AI Agent 调用量与付费转化</td><td>决定 MCP 是展示功能还是新收入层</td><td>追踪 API 账单、工具调用、客户复用指标</td></tr>
+    <tr><td>阿里生态内部结算方式</td><td>决定协同价值是否体现在高德单体财务</td><td>查阅财报附注、关联交易和管理层表述</td></tr>
+    <tr><td>隐私与测绘监管边界</td><td>决定数据能否被用于推荐、交易和训练</td><td>持续跟踪法规、处罚与合规指引</td></tr>
+  </tbody></table>
+
+  <h2>七条证伪条件</h2>
+  <ol>
+    <li>扫街榜的使用与订单增长只在补贴期存在，补贴收缩后商户留存明显下降。</li>
+    <li>后续财报仍无可持续商业化指标，或高德盈利无法重复。</li>
+    <li>本地生活增长没有带来商户复购和自然流量。</li>
+    <li>百度或其他平台在 AI 地图调用、车载入口或开发者付费上明显反超。</li>
+    <li>AI 助手取代地图 App 成为主入口，而高德只保留低议价力的后台 API。</li>
+    <li>隐私、测绘或数据安全监管显著限制位置数据的使用场景。</li>
+    <li>车企自研地图和座舱削弱第三方平台的装车率与合同议价力。</li>
+  </ol>
+
+  <div class="callout"><span class="unknown">当前判断边界：</span>本报告可以支持“高德处在位置服务价值链的关键位置，并正在向本地生活与 Agent 扩展”；不能支持“高德已经成为本地生活或 AI Agent 的确定赢家”。</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">11 · Learning Path</div>
+  <h1>学习者行动：四周跟踪路径</h1>
+  <p class="lead">如果你的目标是转行学习，而不是马上做投资决策，最有效的方式是把报告结论转成可以重复执行的观察任务。</p>
+
+  <table><thead><tr><th>周次</th><th>学习主题</th><th>具体动作</th><th>交付物</th></tr></thead><tbody>
+    <tr><td>第 1 周</td><td>地图与位置服务基础</td><td>画出七层价值链；理解 POI、地理编码、路网、ETA、实时交通、围栏</td><td>一页产业链图 + 20 个术语卡片</td></tr>
+    <tr><td>第 2 周</td><td>高德与百度产品拆解</td><td>分别体验 App、开放平台、车机/开发者文档和 MCP；记录同一任务的差异</td><td>竞品矩阵 + 三条可证伪假设</td></tr>
+    <tr><td>第 3 周</td><td>商业化与监管</td><td>阅读阿里年报、API 定价、地图管理条例、测绘资质和个人信息保护法</td><td>证据账本 + 口径表</td></tr>
+    <tr><td>第 4 周</td><td>AI Agent 与职业连接</td><td>用一个 Agent 调用地图工具完成“找店—规划—到店”任务；追踪开发者岗位要求</td><td>个人能力地图 + 下一轮研究问题</td></tr>
+  </tbody></table>
+
+  <h2>每周固定追踪的九个指标</h2>
+  <p>用户常态 DAU、导航频次、POI 更新、API 付费开发者、调用量与续约、车载装机/活跃、商户留存/复购、Agent 任务完成率、监管变化。指标没有数据时，记录“未知”本身就是结果。</p>
+
+  <div class="takeaway"><div class="takeaway-label">给转行者的启发</div>这个行业需要的不只是“会看地图的人”，而是能把空间数据、产品体验、API 设计、商业化和合规放在同一张图里的人。你可以从一个具体任务开始：解释一次路线推荐为什么成立、数据从哪里来、谁会为它付费、怎样验证结果。</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">12 · Quality Audit</div>
+  <h1>质量审计与最终判断</h1>
+  <p class="lead">本报告按 research-an-industry 的交付标准自检：先审口径，再审证据，最后审结论是否超出了证据承载能力。</p>
+
+  <h2>量化自检</h2>
+  <table><thead><tr><th>审计项</th><th>检查结果</th><th>说明</th></tr></thead><tbody>
+    <tr><td>关键数字来源覆盖</td><td>0 个未标来源</td><td>所有 DAU、MAU、POI、产业产值、API 价格和美团数据均标注来源与口径</td></tr>
+    <tr><td>事实/推断/假设混淆</td><td>0 处主动混淆</td><td>使用标签并在正文中明确语气</td></tr>
+    <tr><td>重大口径冲突</td><td>2 组已并列</td><td>常态 DAU vs 节假日峰值；旧产业口径 vs 新北斗时空口径</td></tr>
+    <tr><td>关键未知项</td><td>8 项</td><td>均给出后续验证方向</td></tr>
+    <tr><td>反方证据与证伪条件</td><td>7 条</td><td>覆盖本地生活、财务、竞争、入口、监管和车载</td></tr>
+    <tr><td>市场规模</td><td>不计算伪 TAM</td><td>以广义环境锚点 + 代理指标替代</td></tr>
+  </tbody></table>
+
+  <h2>最终判断</h2>
+  <ol>
+    <li><strong>成熟业务：</strong>消费导航已经成熟，竞争重点是数据质量、体验、入口与合规效率。</li>
+    <li><strong>可观察增长：</strong>B2B、车载和位置 API 有明确需求与收费形式，但独立财务规模仍未知。</li>
+    <li><strong>高风险扩张：</strong>本地生活和 AI Agent 是有潜力的增长方向，不应因产品发布或用户峰值而提前宣布成功。</li>
+    <li><strong>最重要的问题：</strong>高德能否把“知道用户在哪里”转化为“帮助用户完成现实世界任务”，并且在 Agent 时代保有用户关系和商业议价权。</li>
+  </ol>
+
+  <div class="exec-summary"><h2>交付状态</h2><p><span class="status">有条件通过</span> 这是一份用于建立基础认知和指导下一轮研究的标准深度报告。它不是高德的财务模型，也不是投资建议；当新的财报、法规或产品数据出现时，应更新证据账本并重新审计结论。</p></div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-num">Appendix · Sources & Glossary</div>
+  <h1>附录：来源、术语与限制</h1>
+  <h2>A. 主要来源</h2>
+  <p class="muted">以下链接均为本报告检索时使用的公开来源；访问日期：2026 年 7 月 23 日。报告优先使用公司年报、官方新闻、监管文件与官方产品文档。</p>
+  <ol class="source-list">
+    <li id="src-1"><a href="https://data.alibabagroup.com/ecms-files/1514443390/5b9061ed-71c8-465b-b000-d995d1e77bf4/Alibaba%20Group%20Holding%20Limited%20Fiscal%20Year%202026%20Annual%20Report.pdf">阿里巴巴集团 FY2026 年报</a>：高德业务范围、阿里生态协同、2025 国庆峰值 DAU、All others 合并披露。</li>
+    <li id="src-2"><a href="https://www.alibabagroup.com/en-US/document-1934733979053789184">阿里巴巴官方：高德与扫街榜相关介绍</a>：常态 DAU、POI、扫街榜覆盖与产品定位。</li>
+    <li id="src-3"><a href="https://www.questmobile.com.cn/research/report/1928802925319258114">QuestMobile 2025 春季报告</a>：高德与百度地图的 MAU 口径。</li>
+    <li id="src-4"><a href="https://www.glac.org.cn/science/2103">中国卫星导航定位协会：2026 年北斗时空产业白皮书相关发布</a>：2025 北斗时空产业总体与核心产值。</li>
+    <li id="src-5"><a href="https://developer.amap.com/upgrade">高德开放平台升级与定价页</a>：企业 API/SDK 按量收费和免费配额。</li>
+    <li id="src-6"><a href="https://lbs.amap.com/api/mcp-server/gettingstarted">高德开放平台 MCP Server 文档</a>：地图、搜索、路线等 Agent 调用能力。</li>
+    <li id="src-7"><a href="https://lbsyun.baidu.com/">百度地图开放平台</a>：检索、路线、开放能力等产品范围。</li>
+    <li id="src-8"><a href="https://lbsyun.baidu.com/solutions/automobileCockpit">百度智能座舱解决方案</a>：车载地图与座舱竞争观察。</li>
+    <li id="src-9"><a href="https://lbsyun.baidu.com/faq/api?title=mcpserver">百度地图 MCP Server 文档</a>：AI Agent 位置服务的直接竞品证据。</li>
+    <li id="src-10"><a href="https://www.gov.cn/zhengce/content/2015-12/14/content_10323.htm">互联网地图管理条例</a>：地图服务监管基础。</li>
+    <li id="src-11"><a href="https://gk.mnr.gov.cn/zc/zxgfxwj/202106/t20210611_2653770.html">自然资源部测绘资质分类分级标准</a>：导航电子地图制作等资质要求。</li>
+    <li id="src-12"><a href="https://www.gov.cn/xinwen/2021-08/20/content_5632486.htm">中华人民共和国个人信息保护法</a>：行踪轨迹等敏感个人信息处理要求。</li>
+    <li id="src-13"><a href="https://www.glac.org.cn/science/1969">中国卫星导航定位协会：2024 产业产值相关发布</a>：旧口径 5758 亿元环境锚点。</li>
+    <li id="src-14"><a href="https://www.meituan.com/news/NN260319069004865">美团 2025 年业绩公告</a>：核心本地商业收入与经营亏损，用于竞争投入背景。</li>
+    <li id="src-15"><a href="https://www.alibabagroup.com/document-1889225329857208320">阿里巴巴 2024 年 12 月季度业绩新闻</a>：高德在截至 2024-12-31 季度实现盈利。</li>
+  </ol>
+
+  <h2>B. 术语表</h2>
+  <p><strong>POI</strong>：Point of Interest，兴趣点，如商户、道路、医院和公共设施。</p>
+  <p><strong>地理编码</strong>：把地址转换为坐标；逆地理编码则把坐标转换为可读地址。</p>
+  <p><strong>LBS</strong>：Location-Based Services，基于位置的服务。</p>
+  <p><strong>MCP</strong>：让 AI Agent 以标准方式调用外部工具和数据的协议；本报告只把它视为产品入口，不推断商业规模。</p>
+  <p><strong>TAM/SAM/SOM</strong>：总可服务市场、可获得市场和可占领市场；只有边界、客户、价格和渗透假设足够清楚时才应计算。</p>
+
+  <h2>C. 研究限制</h2>
+  <p>公司披露不足时，本报告选择保留未知；第三方用户规模报告存在时间和统计口径差异，不能直接混算；所有关于未来的判断都属于情景假设。读者若要用于投资、商业合作或职业选择，应在此报告基础上补充一手访谈、合同数据、产品实测和最新监管核验。</p>
+  <p class="muted">研究方法：research-an-industry · 页面排版：Kami Long Doc · 版本：学习案例 V1.0 · 证据截止：2026.07.23</p>
+</section>
+
+</body>
+</html>

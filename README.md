@@ -202,6 +202,13 @@ Codex 使用 `$research-an-industry`，Claude Code 使用 `/research-an-industry
 - [在线阅读完整 HTML 报告](https://siyue0320.github.io/industry-research-skill/examples/ai-datacenter-optical-modules/)
 - [查看报告 HTML 源文件](docs/examples/ai-datacenter-optical-modules/index.html)
 
+### 中国数字地图与位置服务行业报告：以高德为核心案例
+
+这个学习型案例展示了如何把“研究高德地图”重新定义为“中国数字地图与位置服务行业研究”，并处理分层生命周期、市场规模口径变化、公司披露缺口、事实/推断/假设、反方证据与证伪条件。
+
+- [在线阅读完整 HTML 报告](https://siyue0320.github.io/industry-research-skill/examples/amap-location-services/)
+- [查看报告 HTML 源文件](docs/examples/amap-location-services/index.html)
+
 行业研究内容由 `research-an-industry` 组织和约束；HTML 视觉呈现使用 [Kami](https://github.com/tw93/Kami) Long Doc 模板完成。研究方法与排版工具相互独立。
 
 ## 安装
@@ -282,7 +289,9 @@ industry-research-skill/
 ├── docs/
 │   ├── index.html
 │   └── examples/
-│       └── ai-datacenter-optical-modules/
+│       ├── ai-datacenter-optical-modules/
+│       │   └── index.html
+│       └── amap-location-services/
 │           └── index.html
 ├── dist/
 │   └── research-an-industry.skill
